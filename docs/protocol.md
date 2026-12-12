@@ -4,12 +4,7 @@ Contract between this API and the web app. The web app mirrors it in `src/realti
 (WebSocket) and `src/features/room/roomApi.ts` (REST); the Go side is `internal/httpapi` and
 `internal/protocol`. JSON keys are camelCase, message and error identifiers are English.
 
-Everything below is implemented: REST, the WebSocket connection, the lobby, the round flow, the
-voting, the impostor's guess, the result and the end of the match.
-
 ## REST
-
-Implemented (slice 1).
 
 | Endpoint | Body | Success |
 |---|---|---|
@@ -26,21 +21,16 @@ Request rules:
 - `POST` bodies must be sent as `Content-Type: application/json` (`415 unsupported_media_type`
   otherwise): another site's page cannot post them without a CORS preflight.
 - The body is at most 4 KiB and holds exactly one JSON value. Unknown fields are rejected.
-- `playerName`: 1 to 20 printable characters after trimming; inner whitespace is collapsed, the
-  name is composed (Unicode NFC, one spelling per name), invisible or blank characters (Hangul
-  fillers, the blank braille pattern, other default-ignorable code points) and more than two
-  combining marks on a character are refused, and the first letter is upper-cased (`"ana"`
-  becomes `"Ana"`). When the name is taken in the room
-  the server appends a number (`"Ana 2"`); the response does not echo the final name (the
-  snapshot does).
+- `playerName`: 1 to 20 printable characters after trimming, inner whitespace collapsed, composed
+  to Unicode NFC, without default-ignorable (invisible or blank) characters or more than two
+  combining marks on a character; the first letter is upper-cased (`"ana"` becomes `"Ana"`). A
+  taken name gets a number (`"Ana 2"`); the final name comes in the snapshot, not the response.
 - `{code}` is case insensitive and trimmed (`abcde` joins `ABCDE`). Codes have 5 characters
   from `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`; anything else is `room_not_found`.
-- The creator becomes the host. A player can join while the latest match is in the lobby or
-  between rounds (latest round in `result`). A finished or ended-early match refuses new players
-  until "play again" opens a new match.
-- The room is full with 20 players holding a seat: a player holds one once they opened the
-  WebSocket at least once, or during the first 2 minutes after joining. Joins that never open the
-  room cannot keep it full.
+- The creator becomes the host. Joining is allowed while the latest match is in the lobby or its
+  latest round is in `result`; a finished match refuses players until "play again".
+- The room is full with 20 players holding a seat: those who opened the WebSocket at least once,
+  or joined less than 2 minutes ago.
 - Responses are JSON with `Cache-Control: no-store` and `X-Content-Type-Options: nosniff` (the
   create and join responses carry the token).
 - `token` is returned once. The client keeps it on the device; the server stores only its
@@ -48,9 +38,7 @@ Request rules:
 
 ### Player photo
 
-Optional. The web app crops the picked photo (camera or gallery) to a 768x768 square JPEG
-(about 100 KB) and sends it right after creating or joining the room; in the lobby the player can
-change or remove it.
+Optional. The web app sends a 768x768 JPEG right after creating or joining the room.
 
 - `PUT` and `DELETE` identify the player with `Authorization: Bearer <token>` (the session token).
   A missing or wrong token, a malformed code or an unknown room all answer `401 unauthorized`:
@@ -111,19 +99,8 @@ Per client address: `RemoteAddr`, or, when it is one of `TRUSTED_PROXIES`, the l
 | Requests | join, photo `PUT`/`DELETE`, the WebSocket handshake | 60, then 1 per second |
 | Misses | join and photo `PUT`/`DELETE` answered `404` or `401` | 20, then 1 every 6 s |
 
-Guessing room codes is almost only misses, while a group joining a real room from one Wi-Fi has
-none: the room code (5 characters, 2^25 values) is the only capability to join, and these budgets
-are what keeps it from being guessed.
-
-Example:
-
-```bash
-curl -s -X POST localhost:8080/api/room -H 'Content-Type: application/json' \
-  -d '{"playerName":"Ana","totalRounds":5}'
-# {"roomCode":"K7M2P","playerId":"…","token":"…"}
-curl -s -X POST localhost:8080/api/room/K7M2P/join -H 'Content-Type: application/json' \
-  -d '{"playerName":"Bia"}'
-```
+The room code (5 characters, 2^25 values) is the only capability needed to join: guessing it is
+almost only misses, while a group joining from one Wi-Fi has none.
 
 ## WebSocket
 
@@ -252,24 +229,24 @@ Snapshot:
 
 ### Client to server
 
-| `type` | Payload | Who | Status |
-|---|---|---|---|
-| `ping` | none | anyone | implemented |
-| `start_match` | none | host, with 3+ connected players, in the lobby | implemented |
-| `select_theme` | `{ "themeId": number \| "random" }` | host, in `theme_selection`, 3+ connected | implemented |
-| `confirm_reveal` | none | a player of the round, in `reveal` | implemented |
-| `start_questions` | none | host, in `reveal` | implemented |
-| `next_turn` | none | answerer of the current turn, or the host | implemented |
-| `extend_turn` | none | answerer of the current turn, or the host | implemented |
-| `extend_discussion` | none | host, in `discussion` | implemented |
-| `start_voting` | none | host, in `discussion` | implemented |
-| `vote` | `{ "targetId": string }` | a player of the round, once, in `voting` | implemented |
-| `guess` | `{ "optionId": string }` | the found impostor, in `guess` | implemented |
-| `next_round` | none | host, in `result` | implemented |
-| `end_match` | none | host, while the match is in progress | implemented |
-| `play_again` | `{ "totalRounds": 3 \| 5 \| 8 \| 10 \| 12 }` | host, after the match ended | implemented |
-| `leave_room` | none | anyone, at any moment | implemented |
-| `remove_player` | `{ "playerId": string }` | host, another player still in the room | implemented |
+| `type` | Payload | Who |
+|---|---|---|
+| `ping` | none | anyone |
+| `start_match` | none | host, with 3+ connected players, in the lobby |
+| `select_theme` | `{ "themeId": number \| "random" }` | host, in `theme_selection`, 3+ connected |
+| `confirm_reveal` | none | a player of the round, in `reveal` |
+| `start_questions` | none | host, in `reveal` |
+| `next_turn` | none | answerer of the current turn, or the host |
+| `extend_turn` | none | answerer of the current turn, or the host |
+| `extend_discussion` | none | host, in `discussion` |
+| `start_voting` | none | host, in `discussion` |
+| `vote` | `{ "targetId": string }` | a player of the round, in `voting` (sending it again changes the vote) |
+| `guess` | `{ "optionId": string }` | the found impostor, in `guess` |
+| `next_round` | none | host, in `result` |
+| `end_match` | none | host, while the match is in progress |
+| `play_again` | `{ "totalRounds": 3 \| 5 \| 8 \| 10 \| 12 }` | host, after the match ended |
+| `leave_room` | none | anyone, at any moment |
+| `remove_player` | `{ "playerId": string }` | host, another player still in the room |
 
 Round flow:
 
@@ -291,19 +268,15 @@ Round flow:
    than anyone, the round moves to `guess` with a 60-second `phaseDeadlineAt`; otherwise straight
    to `result`.
 7. `guess` (or the deadline, which counts as a wrong guess) moves the round to `result` with the
-   points: +1 to each player who voted for the impostor, +2 to an impostor who escaped, +1 to a
-   found impostor who guessed the secret.
+   points (scoring rules in `specification.md`).
 8. `next_round` opens the next round in `theme_selection`, or after the last round sets the
    match `finished`. `end_match` sets it `ended_early` at any moment. Both show the podium.
 9. `play_again` opens a new match in `lobby` with the chosen number of rounds, the same players
    and the scores at zero.
-10. Leaving: `leave_room` (the player), `remove_player` (the host), or 3 minutes offline remove a
-    player from the room. They are marked (`players.left_at`), not deleted: they stay in
-    `players` with `"hasLeft": true`, so the names of the round still resolve (the app hides them
-    from the lobby, the scoreboard and the podium). Their seat and name are free, their token stops
-    working, and their open connections close with `4403`. A host who leaves hands the role to the
-    oldest connected player at once. In a round in progress a removed player counts as offline
-    (abstention, the turn advances by its deadline).
+10. `leave_room`, `remove_player` or 3 minutes offline remove a player: they stay in `players`
+    with `"hasLeft": true` (so names still resolve), their seat, name and token are freed, and
+    their connections close with `4403`. A host who leaves hands the role over at once. In a round
+    in progress a removed player counts as offline.
 
 Error codes:
 
@@ -326,12 +299,5 @@ Error codes:
 ### Presence and host
 
 - `players[].isConnected` is true while the player has at least one open connection.
-- When the last connection of the room closes, `rooms.empty_since` is set; every connection
-  clears it (retrying a clear that failed). An actor that stops while idle marks the room empty
-  first, and at startup every room still marked occupied is marked empty (no WebSocket survives a
-  restart). The janitor deletes rooms empty for an hour.
-- After the host ends a match early (`end_match`), its round is frozen: no command, presence
-  change or timer of that match runs, and its scores are final.
 - When the host has no connection for 30 seconds, the oldest connected player becomes the host.
-
-Still to define: leaving a room.
+- Once a match finished or ended early, its round is frozen: no command or timer of it runs.

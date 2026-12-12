@@ -1,26 +1,22 @@
-# 2. SQL migrations run by bun's migrator
+# 2. SQL migrations run by bun's migrator, queries with bun models
 
 Status: accepted
 
 ## Context
 The schema relies on features that do not map well to ORM struct tags: partial unique indexes,
-`CHECK` constraints, composite foreign keys and `NULLS NOT DISTINCT`.
+`CHECK` constraints, composite foreign keys and `NULLS NOT DISTINCT`. Queries, on the other hand,
+are many and change often.
 
 ## Decision
-Write migrations as plain SQL files, embedded in the binary and run by `bun/migrate`.
-Files are transactional (`.tx.up.sql` / `.tx.down.sql`).
+The schema is written as plain, transactional SQL files (`.tx.up.sql` / `.tx.down.sql`), embedded
+in the binary and run by `bun/migrate` through a small `cmd/migrate` built on `flag`. Enumerations
+are `text` plus `CHECK`, not PostgreSQL enums.
 
-Queries are the other way around: every table has a bun model (`internal/storage/models.go`)
-and every query, in the repositories, the seed and the integration tests, uses the bun query
-builder with those models. The models only describe columns; the schema stays in the
-migrations. Plain SQL text is limited to the migrations and the test helper that resets the
-schema.
-A small `cmd/migrate` built on the standard `flag` package exposes `init`, `up`, `down`,
-`status` and `create`, instead of pulling in a CLI framework. Enumerations are `text` plus
-`CHECK`, not PostgreSQL enums.
+Queries are the other way around: every table has a bun model, and every query (repositories,
+seed, integration-test fixtures) uses the bun query builder with those models. SQL text exists only
+in the migrations and in the test helper that resets the schema.
 
 ## Consequences
-The schema is explicit and reviewable as SQL. Migration SQL must avoid the question mark
-character (bun treats it as a placeholder). Queries name each column in one place (the models),
-take values only as arguments, and read rows straight into structs. A model must list every
-column of its table, or reading a whole row (`Returning("*")`, `SELECT *`) fails.
+The schema is explicit and reviewable as SQL, and each column is named in one place for queries.
+A model must list every column of its table, and migration SQL cannot contain the question mark
+character (bun treats it as a placeholder).

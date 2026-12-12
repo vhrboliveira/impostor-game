@@ -31,6 +31,8 @@ player ──HTTPS──▶ Cloudflare (proxied DNS, SSL "Full (strict)")
 | Traefik `ipAllowList` | 403 for a connection that does not come from Cloudflare (a second line behind ufw) | `generated/traefik/dynamic/routes.yml` |
 | `sniStrict` + `Host` rules | only `vhrbo.tech` is served; other names fail the handshake | `routes.yml`, `tls.yml` |
 | Docker networks | Postgres publishes no port and sits on an internal network (`db`) shared only with the API and the jobs | `compose.yml` |
+| Database roles | The API and the seed use `impostor_app` (data only: no DDL, no superuser powers); only `migrate` uses `impostor_migrator`, the schema owner. The superuser has no network login | `postgres/roles.sql`, `postgres/pg_hba.conf` |
+| Containers | read-only filesystems, no capabilities beyond what each needs, `no-new-privileges`; Postgres logs errors without the failed statement (bun inlines the values) | `compose.yml` |
 
 Traefik runs on the **host network** on purpose: ports published by Docker bypass ufw (Docker
 writes its own iptables rules), while a process on the host network is filtered by ufw like any
@@ -50,11 +52,12 @@ access log is off, nginx's too, and the API logs paths without query strings.
 | Path | In git | What |
 | --- | --- | --- |
 | `compose.yml` | yes | the stack |
-| `.env.example` → `.env` | example only | domain, web repo path, database user, name and password |
-| `postgres/pg_hba.conf` | yes | network logins only over TLS with a password |
+| `.env.example` → `.env` | example only | domain, web repo path, database name and the three passwords |
+| `postgres/pg_hba.conf` | yes | network logins only for the two roles, over TLS with a password |
+| `postgres/roles.sql` | yes | the migrator and app roles and their grants (run by `deploy.sh`, idempotent) |
 | `scripts/cloudflare.sh` | yes | Cloudflare IPs + origin-pull CA → Traefik config, `TRUSTED_PROXIES`, ufw rules (sudo; also from cron) |
 | `scripts/postgres-certs.sh` | yes | private CA + server certificate for Postgres (sudo, once) |
-| `scripts/deploy.sh` | yes | `git pull` both repos, build, `up -d` |
+| `scripts/deploy.sh` | yes | `git pull` both repos, build, apply `roles.sql`, `up -d` |
 | `secrets/traefik/origin.{pem,key}` | **no** | Cloudflare Origin Certificate |
 | `secrets/postgres/{ca.crt,server.crt,server.key}` | **no** | from `postgres-certs.sh` |
 | `generated/` | **no** | from `cloudflare.sh` (do not edit) |
@@ -156,9 +159,11 @@ nano .env
 ```
 
 - `APP_DOMAIN=vhrbo.tech`
-- `POSTGRES_PASSWORD`: from the password manager, **letters and digits only** (it is placed
-  inside `DATABASE_URL`), 32 characters or more. Postgres stores it when the data volume is first
-  created; changing it later is in "Operations".
+- `POSTGRES_PASSWORD`, `POSTGRES_MIGRATOR_PASSWORD`, `POSTGRES_APP_PASSWORD`: three different
+  values from the password manager, **letters and digits only** (they are placed inside
+  `DATABASE_URL`), 32 characters or more. The first is the bootstrap superuser's, stored when the
+  data volume is first created and usable only through the container's socket; the other two are
+  (re)applied by every deploy.
 
 ## 5. Certificates
 
@@ -166,7 +171,9 @@ nano .env
 
 ```bash
 cd /opt/impostor/server/deploy
-sudo install -d -m 700 secrets secrets/traefik
+# 711: the deploy user can check that a file exists (scripts/deploy.sh) but not list or read it.
+sudo install -d -m 711 secrets
+sudo install -d -m 700 secrets/traefik
 sudo nano secrets/traefik/origin.pem   # paste the Origin Certificate
 sudo nano secrets/traefik/origin.key   # paste the Private Key
 sudo chmod 600 secrets/traefik/origin.key
@@ -247,17 +254,23 @@ Run from `/opt/impostor/server/deploy`.
 | Stop everything | `docker compose down` (keeps the database volume) |
 | Migration status | `docker compose run --rm migrate status` |
 | Roll back the last migration group | `docker compose run --rm migrate down` |
-| Database shell | `docker compose exec postgres psql -U impostor -d impostor` |
+| Database shell (superuser) | `docker compose exec postgres psql -U impostor -d impostor` |
 
 A deploy restarts the API for a few seconds: open WebSockets close and the apps reconnect on their
 own; rooms are in the database.
 
-**Change the database password.** Inside the database shell run `\password impostor` (it prompts,
-so the password stays out of the shell history), put the same value in `.env`, then
-`docker compose up -d api`.
+**Change a database password.** For `POSTGRES_MIGRATOR_PASSWORD` or `POSTGRES_APP_PASSWORD`:
+change it in `.env` and run `scripts/deploy.sh --no-pull` (it sets the new password before
+recreating the containers). The superuser's has no network login; to change it anyway, run
+`\password impostor` in the database shell and update `.env`.
 
 **Renew the database certificates** (valid 10 years):
 `sudo scripts/postgres-certs.sh --force && docker compose up -d --force-recreate postgres api`.
+
+**Moving an existing server to the database roles** (once, from a stack where the API connected
+as the superuser): add `POSTGRES_MIGRATOR_PASSWORD` and `POSTGRES_APP_PASSWORD` to `.env`, run
+`sudo chmod 711 secrets secrets/postgres`, then `scripts/deploy.sh`. `roles.sql` creates the roles
+and hands every existing table to the migrator; the data stays.
 
 **Replace the Origin Certificate** (valid 15 years): overwrite the two files in `secrets/traefik/`,
 then `docker compose restart traefik`.
@@ -271,9 +284,11 @@ then `docker compose restart traefik`.
 | --- | --- |
 | Cloudflare 521 | Traefik is down (`docker compose ps`), or ufw lacks the Cloudflare rules (`sudo scripts/cloudflare.sh`). |
 | Cloudflare 525 / 526 | SSL mode is not "Full (strict)", the origin certificate files are wrong, or Authenticated Origin Pulls is off while Traefik requires it (step 1.4). |
+| Traefik logs "failed to find any PEM data in certificate input" | `secrets/traefik/origin.pem` (or `.key`) is not valid PEM (often a `-----BEGIN` line indented by the editor's auto-indent: paste with `nano --noautoindent`), or Traefik cannot see the file inside the container (it then reads the path itself as the certificate). `sudo scripts/cloudflare.sh` checks both files. |
 | 403 from Traefik | The connection did not come from a Cloudflare address: the record is not proxied, or the ranges are stale (`sudo scripts/cloudflare.sh`). |
 | 503 on `/api` | The API failed its readiness check: `docker compose logs api` (usually the database). |
 | WebSocket closes at once | `ALLOWED_ORIGINS` does not match the address in the browser (`APP_DOMAIN` in `.env`). |
 | Every player shows the same IP / rate limits hit for everyone | `generated/api.env` is missing Cloudflare's ranges, or the edge network's gateway is not `172.30.10.1`. |
+| `migrate`, `seed` or `api` fail with "password authentication failed" or "permission denied" | `roles.sql` did not run with the current `.env` (run `scripts/deploy.sh --no-pull`), or a table was created outside `migrate` (`ALTER TABLE ... OWNER TO impostor_migrator`). |
 | API exits with a database TLS error | The certificate does not name `postgres` or the CA does not match: `sudo scripts/postgres-certs.sh --force` and recreate `postgres` and `api`. |
 | `172.30.10.0/24` clashes with another network on the VPS | Change the subnet, gateway and the two fixed addresses in `compose.yml` together with the constants at the top of `scripts/cloudflare.sh`. |

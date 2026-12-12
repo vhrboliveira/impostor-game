@@ -2,7 +2,7 @@
 
 > Nome do jogo: a definir. Inspirado em jogos de festa do tipo "quem está fora do loop", mas com salas online, um celular por jogador e conteúdo próprio.
 
-**Status:** todas as decisões abaixo estão confirmadas. As sugestões feitas durante o planejamento foram aceitas, exceto a exclusão de jogadores da lista de possíveis temas, que foi descartada.
+Este documento descreve as regras do jogo como implementadas. Os detalhes técnicos estão em `protocol.md`, `architecture.md` e `database.md`.
 
 ---
 
@@ -18,7 +18,7 @@
 
 - **Front-end:** React, como PWA focado em celular.
 - **Back-end:** Go com PostgreSQL.
-- **Idioma:** somente português (pt-BR) no início.
+- **Idioma:** português (pt-BR).
 - **Contas:** sem cadastro. A pessoa entra com um nome.
 
 ## 3. Salas
@@ -27,22 +27,19 @@
 - Cada sala tem um **código** para entrada. Quem entra informa o código e o seu nome.
 - **Foto (opcional):** ao criar ou entrar na sala, o jogador pode escolher uma foto sua (câmera ou galeria). Ela aparece como miniatura em todas as telas e na revelação do impostor. A primeira foto pode ser enviada a qualquer momento; **trocar ou remover só no lobby**. A foto é apagada junto com a sala.
 - **Jogadores por sala:** mínimo de **3**, máximo de **20**. Ocupa vaga quem já abriu a sala (conexão em tempo real) ou entrou há menos de 2 minutos: entradas que nunca abrem a sala não a deixam cheia.
-- **Entrada:** novos jogadores só podem entrar no **lobby** e **entre rodadas**.
+- **Entrada:** novos jogadores só podem entrar no **lobby** e **entre rodadas**. Depois de uma partida terminada (ou encerrada), só entram quando o anfitrião toca em "Jogar de novo".
 - **Retenção dos dados:** a sala é apagada **1 hora depois de ficar vazia**, ou **24 horas depois de criada**, mesmo que ainda tenha pessoas.
-- Código curto (4 a 5 caracteres), sem letras ambíguas (O/0, I/1), com checagem de colisão.
-- Nome repetido recebe um número automaticamente. O nome é normalizado (a mesma grafia para acentos compostos ou decompostos) e não aceita caracteres invisíveis ou em branco (como o preenchimento coreano U+3164 ou o braille vazio U+2800), nem pilhas de acentos.
-- Se o anfitrião sair ou ficar offline, a função passa para o jogador mais antigo na sala.
+- Código curto (5 caracteres), sem letras ambíguas (O/0, I/1), com checagem de colisão.
+- Nome: de 1 a 20 caracteres, com a primeira letra em maiúscula. Nome repetido recebe um número automaticamente ("Ana 2"). O nome é normalizado (a mesma grafia para acentos compostos ou decompostos) e não aceita caracteres invisíveis ou em branco (como o preenchimento coreano U+3164 ou o braille vazio U+2800), nem pilhas de acentos.
+- Se o anfitrião sair, a função passa na hora para o jogador conectado mais antigo na sala; se ficar offline, depois de 30 segundos. Quem perdeu a função não a recupera ao voltar.
 - **Saída:** o jogador pode **sair da sala**, e o anfitrião pode **remover** alguém no lobby; os dois pedem **confirmação**. Quem fica **offline por 3 minutos** é retirado da sala. Quem saiu some do lobby, do placar e do pódio e, para voltar, entra de novo como jogador novo.
 - Reconexão: o jogador volta à mesma sala e ao mesmo lugar (token guardado no aparelho), importante porque o iOS suspende conexões em segundo plano.
 
 ## 4. Configuração da partida
 
-Definida pelo anfitrião ao **criar a sala**:
-
-- **Número de rodadas:** 3, 5, 8, 10 ou 12.
-- **Tempo padrão por turno de pergunta:** 3 minutos.
-
-O **tema** não é definido na criação: é escolhido a cada rodada (ver seção 7).
+- O anfitrião escolhe o **número de rodadas** ao **criar a sala**: 3, 5, 8, 10 ou 12.
+- Para começar a partida são necessários o anfitrião e pelo menos **3 jogadores conectados**.
+- O **tema** não é definido na criação: é escolhido a cada rodada (ver seção 7). O tempo por turno é fixo (3 minutos, seção 8).
 
 ## 5. Fluxo de uma rodada
 
@@ -80,7 +77,7 @@ O **tema** não é definido na criação: é escolhido a cada rodada (ver seçã
 - **Empate** (de qualquer tipo): o impostor escapa.
 
 ### Palpite do impostor
-- Se for descoberto, o impostor escolhe a palavra entre ~8 opções da categoria, com a correta entre elas. Sem texto livre.
+- Se for descoberto, o impostor escolhe a palavra entre até 8 opções da categoria, com a correta entre elas. Sem texto livre.
 - No tema "Pessoas da sala", as opções são os nomes dos jogadores da rodada (menos o próprio impostor).
 - As opções só são enviadas ao impostor: no tema "Pessoas da sala" elas deixam o impostor de fora, então quem as visse saberia quem ele é antes do resultado.
 - Nos temas de palavras, as opções erradas vêm das mesmas palavras ainda não usadas na sala de onde saiu o segredo: um segredo de uma rodada anterior, já revelado, nunca aparece como opção.
@@ -104,8 +101,10 @@ O **tema** não é definido na criação: é escolhido a cada rodada (ver seçã
 - A escolha é feita **no início de cada rodada**, sem lista prévia. O mesmo tema pode ser escolhido várias vezes.
 - Existe a opção **"Sorteio"**, que escolhe um tema ao acaso.
 - A mesma **palavra** não se repete dentro da sala, mesmo que o tema se repita. Um tema de palavras só é oferecido para uma rodada enquanto tiver pelo menos **4 palavras ainda não usadas** na sala (o palpite do impostor sai delas).
-- Cada tema tem o seu **banco de palavras** e o seu **banco de perguntas genéricas**, que servem para qualquer palavra do tema. Assim o impostor consegue blefar e quem sabe a palavra consegue responder.
-- Conteúdo inicial: 8 a 10 temas, com ~40 palavras cada. Conteúdo próprio, não copiado de outros jogos.
+- Cada tema tem o seu **banco de palavras** e perguntas que servem para qualquer palavra do tema: as próprias do tema e as genéricas do seu tipo. Assim o impostor consegue blefar e quem sabe a palavra consegue responder.
+- Cada tema precisa de pelo menos 20 perguntas disponíveis, porque uma rodada tem um turno por jogador (até 20) e as perguntas não se repetem na rodada. Palavras e perguntas têm até 255 caracteres.
+- Um tema que não consegue alimentar a rodada (menos de 4 palavras não usadas, ou menos perguntas que jogadores) é recusado; o "Sorteio" tenta o próximo.
+- Catálogo atual: 10 temas de palavras (Comidas, Animais, Lugares, Profissões, Roupas e calçados, Filmes e séries, Objetos da casa, Esportes, Música, Bebidas), com cerca de 25 palavras cada, e o tema "Pessoas da sala". Conteúdo próprio, não copiado de outros jogos.
 
 ### Tema "Pessoas da sala"
 - Os próprios jogadores da sala são o tema.
@@ -155,11 +154,3 @@ Funcionalidade **muito importante**.
 - Sem token válido, as rotas que pedem token respondem igual para sala inexistente e token errado: não revelam se uma sala existe.
 - Teto técnico de 20 jogadores aplicado no servidor.
 - Tempo limite nas fases (turno e votação) para ninguém travar o jogo.
-
-## 12. Decisões finais e próximos passos
-
-- Abaixo de 3 jogadores durante a partida: o anfitrião pode encerrar a partida.
-- Entrada de novos jogadores: somente no lobby e entre rodadas.
-- Pontuação e demais sugestões: aceitas.
-- Conteúdo (temas, palavras e perguntas): será gerado na etapa de implementação.
-- **Próximo passo:** estrutura do banco de dados PostgreSQL (diagrama e tabelas em alto nível). Depois, mensagens WebSocket entre React e Go.

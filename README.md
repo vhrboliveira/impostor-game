@@ -3,7 +3,7 @@
 Backend of an in-person party game played on everyone's phone. Go (standard library first),
 PostgreSQL with the bun ORM, REST plus a WebSocket per room.
 
-Project description and every decision: [AGENTS.md](AGENTS.md). Game rules (Portuguese):
+Contributor rules (for people and AI agents): [AGENTS.md](AGENTS.md). Game rules (Portuguese):
 [docs/specification.md](docs/specification.md).
 
 ## Prerequisites
@@ -17,22 +17,11 @@ Project description and every decision: [AGENTS.md](AGENTS.md). Game rules (Port
 
 ## Step by step
 
-### 1. Create the repository (first time only)
+### 1. Clone
 
 ```bash
+git clone git@github.com:vhrboliveira/impostor-game.git
 cd impostor-game
-git init -b main
-git add .
-git commit -m "chore: initial project structure"
-
-# With the GitHub CLI:
-gh repo create vhrboliveira/impostor-game --private --source=. --push
-
-# Or create it on github.com and then:
-
-# git remote add origin git@github.com:vhrboliveira/impostor-game.git
-
-# git push -u origin main
 ```
 
 ### 2. Download the dependencies
@@ -88,7 +77,7 @@ make migrate-status
 make seed
 ```
 
-It is idempotent. The catalog in `internal/content/data` is only a small sample for now.
+It is idempotent: run it again after changing `internal/content/data`.
 
 ### 8. Run the API
 
@@ -113,20 +102,11 @@ curl -s -X POST localhost:8080/api/room/K7M2P/join -H 'Content-Type: application
   -d '{"playerName":"Bia"}'
 ```
 
-Both return `201` with a session token; errors are `{"code":"room_not_found"}` style
-(see [docs/protocol.md](docs/protocol.md)). The JSON endpoints require
-`Content-Type: application/json` and are rate-limited per client (`429 rate_limited`; the limits
-are in the protocol). A player can then send an optional photo with that
-token:
+Both return `201` with a session token. The full contract is in
+[docs/protocol.md](docs/protocol.md).
 
-```bash
-curl -s -X PUT localhost:8080/api/room/K7M2P/me/avatar \
-  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: image/jpeg' --data-binary @me.jpg
-```
-
-With `LOG_LEVEL=debug` every SQL query is logged with its values (photos, token hashes, who the
-impostor is), so it is only allowed with `APP_ENV=dev`. A variable set in the shell wins over
-`.env` in make targets (`LOG_LEVEL=info make run`).
+A variable set in the shell wins over `.env` in make targets (`LOG_LEVEL=debug make run` logs
+every SQL query; it is refused with `APP_ENV=prod`).
 
 The web app's dev server (`pnpm dev`, port 5173) proxies `/api` and `/ws` to
 `http://localhost:8080`, so run both and open `http://localhost:5173`. Open it in three browser
@@ -137,7 +117,7 @@ The WebSocket (`/ws/room/{code}?token=...`) only accepts origins listed in `ALLO
 `pnpm dev --host`, open `http://<your-computer-ip>:5173` on the phone and add that origin:
 
 ```bash
-ALLOWED_ORIGINS=http://localhost:5173,http://[IP_ADDRESS] make dev
+ALLOWED_ORIGINS=http://localhost:5173,http://<your-computer-ip>:5173 make dev
 ```
 
 ### 9. Run the tests
@@ -149,58 +129,22 @@ make cover              # coverage summary
 make lint
 ```
 
-## Everyday commands
-
-Run `make help` for the full list.
-
-| Command | What it does |
-|---|---|
-| `make dev` | API with hot reload |
-| `make db-up` / `db-down` / `db-reset` | start, stop, or recreate PostgreSQL |
-| `make db-psql` | open `psql` in the container |
-| `make migrate-up` / `migrate-down` / `migrate-status` | apply, roll back, or inspect migrations |
-| `make migrate-create name=add_x` | create a new migration |
-| `make seed` | load themes, words and questions |
-| `make build` | build all binaries into `./bin` |
-
 ## Migrations
 
-Migrations are plain SQL files in `internal/storage/migrations`, embedded in the binary and run
-by [bun's migrator](https://bun.uptrace.dev/guide/migrations.html).
-
-Create one:
+Plain SQL files in `internal/storage/migrations`, embedded in the binary and run by
+[bun's migrator](https://bun.uptrace.dev/guide/migrations.html):
 
 ```bash
-make migrate-create name=add_player_avatar
+make migrate-create name=add_something   # creates <timestamp>_add_something.tx.up.sql and .tx.down.sql
+make migrate-up                          # applies every pending migration as one group
+make migrate-down                        # rolls back the last group
 ```
 
-This creates a pair of files such as `20261124103000_add_player_avatar.tx.up.sql` and
-`.tx.down.sql`. Write the change in the `up` file and how to undo it in the `down` file, then:
+The rules for writing them are in [AGENTS.md](AGENTS.md#database-and-migrations). In production
+`migrate up` runs before the API on every deploy (`deploy/`).
 
-```bash
-make migrate-up        # apply
-make migrate-status    # see what is applied
-make migrate-down      # roll back the last group
-```
-
-Rules:
-
-- The `.tx.` marker runs each file inside a transaction: PostgreSQL DDL is transactional.
-- Separate statements with a line that contains only `--bun:split`.
-- Do not use the question mark character (bun treats it as a query placeholder).
-- Never edit a migration that was already applied: create a new one.
-- A new column needs its field in the model (`internal/storage/models.go`) in the same change:
-  queries use the bun models and the query builder, never SQL strings.
-- One `migrate up` applies every pending migration as a single group, and `migrate down` rolls
-  back that whole group.
-- In production, run `/app/migrate up` before starting `/app/api` (both are in the Docker
-  image).
-
-## Integration tests
-
-They run against the database in `TEST_DATABASE_URL`. **The helper drops and recreates the
-`public` schema on every test**, so the database name must end with `_test` (the helper refuses
-anything else). They run with `-p 1` because packages share that one database.
+Integration tests use `TEST_DATABASE_URL`. **The helper drops and recreates its `public` schema
+on every test**, so the database name must end with `_test` (anything else is refused).
 
 ## Docker
 
@@ -218,19 +162,6 @@ Inside a container `localhost` is the container itself, so a `DATABASE_URL` poin
 The base images are pinned by digest in the `Dockerfile`: when bumping a tag, update its digest
 too (`docker buildx imagetools inspect <image:tag>`).
 
-### Production checklist
-
-The production stack (Cloudflare, Traefik, web, API, Postgres on one VPS) and its step-by-step
-runbook are in [`deploy/README.md`](deploy/README.md); it already covers the items below.
-
-- `APP_ENV=prod` (it refuses `LOG_LEVEL=debug`), `ALLOWED_ORIGINS` with only the production
-  origin, and `DATABASE_URL` with `sslmode=verify-full` (anything else logs a warning).
-- Behind a reverse proxy, set `TRUSTED_PROXIES` (its IPs or CIDRs) so the rate limits see the
-  real client in `X-Forwarded-For`, and make the proxy append that header. Without it every
-  client looks like the proxy and shares one budget.
-- The proxy must not log the query string of `/ws/`: the session token travels there.
-- Terminate TLS at the proxy (with HSTS) and keep `/readyz` internal.
-
 ## Troubleshooting
 
 - **`air not found`**: run `make tools` and add `$(go env GOPATH)/bin` to your `PATH`.
@@ -240,7 +171,6 @@ runbook are in [`deploy/README.md`](deploy/README.md); it already covers the ite
   the mapping in `docker-compose.yml` (and the port in `DATABASE_URL` and `TEST_DATABASE_URL`).
 - **`PostgreSQL 17 or newer is required, the server runs version N`**: the API, `migrate` and
   `seed` refuse older servers. Use the Compose database (`make db-up`) or upgrade yours.
-- **`missing go.sum entry`**: run `go mod tidy`.
 - **Postgres container restarts with "in 18+, these Docker images are configured to store
   database data in a format..."**: the image was changed to 18 or newer while the volume holds
   PostgreSQL 17 data at `/var/lib/postgresql/data`. Go back to `postgres:17-alpine`, or upgrade
@@ -253,8 +183,10 @@ runbook are in [`deploy/README.md`](deploy/README.md); it already covers the ite
 
 ## Documentation
 
-- [AGENTS.md](AGENTS.md): project description and all decisions
-- [docs/architecture.md](docs/architecture.md): packages and concurrency model
+- [AGENTS.md](AGENTS.md): rules for changing the code (also loaded by Claude Code via `CLAUDE.md`)
+- [docs/specification.md](docs/specification.md): game rules (Portuguese)
+- [docs/protocol.md](docs/protocol.md): REST and WebSocket contract
+- [docs/architecture.md](docs/architecture.md): packages, room actors, lifecycle, known limitations
 - [docs/database.md](docs/database.md): schema and constraints
-- [docs/protocol.md](docs/protocol.md): REST contract and WebSocket draft
 - [docs/adr](docs/adr): architecture decision records
+- [deploy/README.md](deploy/README.md): production deploy and operations

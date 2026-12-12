@@ -1,141 +1,105 @@
 # Architecture
 
+How the server works inside. The game rules are in `specification.md`, the wire contract (limits,
+error and close codes) in `protocol.md`, the schema in `database.md`.
+
 ## Packages
 
-| Package | Responsibility | Depends on |
-|---|---|---|
-| `cmd/api` | Composition root: config, logging, database, room service and manager, router, janitor, graceful shutdown | everything below |
-| `cmd/migrate`, `cmd/seed` | CLIs for the schema and the content | `storage`, `content`, `config` |
-| `internal/config` | Environment variables to a validated `Config` | stdlib |
-| `internal/game` | Pure rules: phases, turn ring, vote counting, scoring, rotation. No I/O | stdlib |
-| `internal/content` | Embedded catalog and its validation | `game` |
-| `internal/storage` | PostgreSQL through bun: pool, models, seed, repositories (implements `room.Store` and `room.LiveStore`) | `content`, `game`, `room`, bun |
-| `internal/storage/migrations` | Embedded SQL migrations | bun/migrate |
-| `internal/storage/storagetest` | Fresh migrated database for integration tests (refuses names without `_test`) | `storage`, `migrations` |
-| `internal/httpapi` | REST routes (health, create/join room, photos), middleware, per-client rate limits | `room`, `x/time/rate` |
-| `internal/janitor` | Periodic deletion of expired and empty rooms | stdlib |
-| `internal/protocol` | Wire messages: client message parsing and validation, server messages, the snapshot | stdlib |
-| `internal/room` | Room lifecycle service (create/join); `Manager` and one actor per active room | `game`, `protocol` |
-| `internal/realtime` | WebSocket transport: origin check, upgrade, read and write loops | `room`, `protocol`, coder/websocket |
+| Package | Responsibility |
+|---|---|
+| `cmd/api` | Composition root: config, database, room service and manager, router, janitor, shutdown |
+| `cmd/migrate`, `cmd/seed` | CLIs for the schema and the content catalog |
+| `internal/config` | Environment variables (documented in `.env.example`) to a validated `Config` |
+| `internal/game` | Pure rules: turn ring, draws, vote counting, scoring. No I/O |
+| `internal/content` | Embedded catalog (`data/*.json`) and its validation |
+| `internal/protocol` | Wire messages: parsing and validation of client messages, the snapshot |
+| `internal/room` | Create/join service, `Manager` and one actor per active room |
+| `internal/realtime` | WebSocket transport: origin check, upgrade, read and write loops |
+| `internal/httpapi` | REST routes, middleware, per-client rate limits |
+| `internal/storage` | PostgreSQL through bun: models, repositories, seed, `migrations/`, `storagetest/` |
+| `internal/janitor` | Periodic deletion of expired and empty rooms |
 
-Dependencies point inward. `room` defines the small interfaces it needs (storage, a client that
-receives snapshots); `storage` and `realtime` implement them, so `room` never imports them.
+Dependencies point inward: `room` defines the small interfaces it needs (`Store`, `LiveStore`,
+`Client`, `Clock`), and `storage` and `realtime` implement them.
 
-## Room lifecycle (REST)
+```
+browser -> httpapi (REST)      -> room.Service -> room.Store (storage)
+browser -> realtime (WebSocket) -> room.Manager -> room actor -> game, room.LiveStore (storage)
+                                                      +-> a snapshot to each connected player
+```
 
-`room.Service` creates and joins rooms. It validates the input (name, rounds, code), generates
-the room code and the session token, and calls `room.Store`, which `storage.Rooms` implements:
+## Creating and joining (REST)
 
-- `CreateRoom` inserts the room, its first match (`lobby`) and the host in one transaction. A
-  code collision returns `ErrCodeTaken` and the service retries with a new code (up to 10 times).
-- `AddPlayer` locks the room row (`SELECT ... FOR UPDATE`), so concurrent joins to the same room
-  run one after the other and the 20-player limit holds. A name collision returns
-  `ErrNameTaken` and the service retries with `"Ana 2"`, `"Ana 3"`... (up to 50 times).
-
-`httpapi` decodes the body, calls the service and maps its errors to stable codes
-(`docs/protocol.md`). The service never sees HTTP, and the handlers never see SQL.
+`room.Service` validates the input, generates the room code and the session token (stored only as
+its SHA-256), and calls `room.Store`. Creating writes the room, its first match and the host in one
+transaction, retrying on a code collision. Joining locks the room row (`FOR UPDATE`), so concurrent
+joins run one after the other and the player limit holds; a taken name is retried as "Ana 2",
+"Ana 3"... `httpapi` maps the service errors to the codes of `protocol.md`.
 
 ## Room actors
 
-Every active room is owned by one goroutine (`room/actor.go`) that runs commands from an
-unbuffered channel, one at a time, so the room state needs no locks. Commands are closures:
+Every active room is owned by one goroutine (`room/actor.go`) that runs commands one at a time, so
+room state needs no locks. A command is a connection opening or closing, a player's message, a
+timer, or a photo change from REST. For each one the actor applies the rules, writes the change
+through `room.LiveStore` (each call bounded by 5 seconds) and sends every connected player their
+own snapshot (`room/snapshot.go`, which leaves out what that player may not see).
 
-- a connection opened or closed (`Manager.Connect`, `Conn.Leave`);
-- a message arrived from a player (`Conn.Handle`: `start_match`, `select_theme`, `next_turn`...);
-- a timer fired (host grace period, offline removal after 3 minutes, idle timeout, room expiry,
-  turn deadline, end of the
-  discussion, end of the voting, end of the guess);
-- a player's photo changed over REST (`Manager.SetAvatar`, `Manager.DeleteAvatar`).
-
-For each command the actor applies the rules, writes the change to PostgreSQL through
-`room.LiveStore` (each call bounded by 5 seconds), and sends every connected player their own
-snapshot (`room/snapshot.go`; secrets only for those who may see them).
-
-`room.Manager` maps room codes to actors. The first connection to a room loads it from the
-database (`LiveStore.LoadRoom`) and starts the actor; later connections reuse it. A player who
-joined over REST after the actor loaded is picked up by re-reading the players when they connect.
-
-The round flow lives in `room/round.go` (theme, reveal, questions, discussion) and
-`room/voting.go` (voting, guess, result, next round, end of the match, play again). Counting and
-scoring use `game.CountVotes` and `game.ScoreRound`. Drawing a round uses the pure rules of `game`
-(`PickImpostor`, `PickSubject`, `BuildTurnRing`) with a per-actor random generator (injected in
-tests); the candidates (unused words, questions) come from `LiveStore.LoadRoundCandidates`, and
-the plan is written with `BeginRound`. Each phase change is written first and applied to memory
-only when the write succeeded, so a failed write leaves the room as it was. One `phaseTimer` holds
-the round's deadline (the turn in progress, or the end of the discussion, the voting or the
-guess); extending re-arms it. A room loaded from the database re-arms that timer from the stored
-deadline (and a deadline already past fires at once). Timer callbacks act only on the round (and
-turn, and phase) they were armed for, and a timer-driven transition whose write fails is retried 5
-seconds later. Rounds are bound to their match: once the match finished or ended early
-(`actor.activeRound` is nil), no command, presence change or timer of that round runs, and "play
-again" cancels the round's timer.
-
-Player photos (`room/avatar.go`, `room/avatar_actor.go`): the HTTP handler reads the body and
-calls `Manager.SetAvatar`, which authenticates the token first, then validates and re-encodes the
-image (`NormalizeAvatar`, standard library only, outside the actor, at most two at a time, giving
-up when the request goes away), and runs the change on the room's actor, starting one if nobody is connected (photos are usually sent before the WebSocket opens).
-The actor applies the rule (a first photo at any moment, a change only in the lobby), writes it
-(`LiveStore.SetAvatar`), keeps only the version (`PlayerState.AvatarAt`) and broadcasts. Snapshots
-carry the versioned URL, never the image; `Manager.Avatar` serves the image straight from the
-database.
-
-Lifecycle:
-
-- An actor stops 2 minutes after its last connection closes and is removed from the manager.
-  A connection that arrives while it stops gets a fresh actor (the room is loaded again).
-- At `expires_at` the actor closes every connection with 4404 and stops. It does the same when it
-  learns the janitor deleted the room under it (`SetEmptySince` finds no row).
-- The actors are keyed by room code but bound to the room id: a code is reused only after its room
-  was deleted, and an actor still running for the old room is expired instead of serving the new
-  one.
-- `empty_since` follows the real occupancy: every connection clears it (retrying a failed clear),
-  the last disconnection sets it, an actor that stops while idle sets it if it was still clear,
-  and `cmd/api` marks every room empty at startup (`Rooms.MarkAllEmpty`), since no WebSocket
-  survives a restart of the single process.
-- A panic inside one actor (a command or a timer) is recovered: it is logged with its stack, the
-  room's connections are closed with 1011 and the actor stops, so the process and the other rooms
-  keep running. Reconnecting loads the room again.
-- Timers are generation-checked: a callback that fires after its timer was cancelled or re-armed
-  does nothing. The clock is injected (`room.Clock`) so tests drive the timers.
-
-Clients (`room.Client`) never block the actor. Snapshots are full state, so `realtime` keeps only
-the newest unsent one per connection (a burst of changes replaces it instead of piling up); other
-messages (errors, pongs) go through a 32-message buffer that closes the connection (1013) when
-full. A player holds at most 4 connections; a new one closes the oldest (1008).
+- **Write first.** A change is applied to memory only after its write succeeded, so a failed write
+  leaves the room as it was. A timer-driven transition whose write fails is retried 5 seconds later.
+- **Rounds.** `room/round.go` (theme to discussion) and `room/voting.go` (voting to play again) use
+  the pure rules of `game` with a per-actor random generator. One phase timer holds the round's
+  deadline; timers are generation-checked and act only on the round, turn and phase they were
+  armed for. A round whose match ended runs nothing more.
+- **Loading.** `room.Manager` starts an actor on the first connection by loading the room from the
+  database, re-arming timers from the stored deadlines (a past one fires at once). Actors are keyed
+  by room code but bound to the room id, so a reused code never reaches an old actor.
+- **Stopping.** An actor stops 2 minutes after its last connection, and at `expires_at` (or when
+  the janitor deleted the room under it) after closing every connection with 4404. A panic in a
+  command or timer is recovered: the room's connections close with 1011 and only that actor stops.
+- **Occupancy.** `rooms.empty_since` follows the connections (cleared on connect, set by the last
+  disconnection or an idle stop), and `cmd/api` marks every room empty at startup, since no
+  WebSocket survives a restart.
+- **Slow clients** never block the actor: each connection keeps only its newest unsent snapshot
+  (snapshots are full state) plus a small buffer for other messages, and is closed when that fills.
+- **Photos** (`room/avatar.go`, `avatar_actor.go`): the token is checked first, then the image is
+  validated and re-encoded outside the actor (at most two at a time), and the actor applies the
+  rule and stores it. The image lives in its own table and never travels in the snapshot, which
+  carries a versioned URL instead.
 
 ## WebSocket connections
 
-`realtime.Handler` checks the `Origin`, upgrades, and calls `Manager.Connect` within 10 seconds
-(which hashes the token and authenticates through `LiveStore.Authenticate`; an unknown room and a
-wrong token both close with 4401). Then each connection runs two loops:
+`realtime.Handler` checks the `Origin`, upgrades, and authenticates through `Manager.Connect`. Each
+connection then runs a read loop (parses messages, answers `ping`, enforces the silence timeout and
+the message rate) and a write loop (encodes queued messages and performs the close handshakes the
+actor asks for).
 
-- the read loop parses messages (`protocol.ParseClientMessage`), answers `ping` itself and passes
-  the rest to the actor; it gives up after 60 seconds of silence and closes a connection that
-  sends faster than 10 messages per second (burst 30) with 1008;
-- the write loop encodes queued messages and performs the close handshakes the actor asks for
-  (4404 on expiry, 1013 when slow) and the 1001 of a shutdown.
+## HTTP and process
 
-## Request flow
+- `net/http` `ServeMux` patterns. Middleware: request id, access log (path only, never the query
+  string) and panic recovery; the status recorder forwards `Hijack`, `Flush` and `Unwrap` so
+  upgrades work through it.
+- Rate limits are keyed by `RemoteAddr`, or by `X-Forwarded-For` only from `TRUSTED_PROXIES`.
+- Server timeouts (`cmd/api/server.go`): 5 s for the headers, 30 s to read and 30 s to write a
+  request, 2 min idle. Hijacked WebSockets are not affected.
+- `LOG_LEVEL=debug` logs every SQL query with its values, so it is refused with `APP_ENV=prod`; a
+  prod `DATABASE_URL` without `sslmode=verify-full` logs a warning.
+- On SIGINT/SIGTERM: close every WebSocket with 1001, stop accepting connections and wait up to 10
+  seconds for requests and WebSocket handlers (`realtime.Handler.Wait`, since `Shutdown` does not
+  track hijacked connections).
 
-```
-browser -> httpapi (REST: create/join room) -> room.Service -> room.Store (storage)
-browser -> realtime (WebSocket) -> room.Manager -> room actor -> game rules, room.LiveStore (storage)
-                                       |
-                                       +-> snapshots to each connected player
-```
+## Content catalog
 
-## Process lifecycle
+`cmd/seed` upserts `internal/content/data` (idempotent). `Catalog.Validate` checks slugs, kinds,
+lengths and duplicates; `ValidateForRelease` (`make seed ARGS=-release`, also run by a test of the
+shipped catalog) requires 20 questions available per theme. A question without a theme is generic
+for every theme of its kind (`words` or `players`).
 
-`cmd/api` loads the configuration, opens the database (fails fast if it does not answer), marks
-every room empty (`MarkAllEmpty`), starts the janitor (batches of 500 rooms, 30 seconds per run),
-serves HTTP (`cmd/api/server.go`: 5 s for the headers, 30 s to read a request and 30 s to write
-the response, 2 min idle; hijacked WebSockets are not affected), and on SIGINT/SIGTERM: closes every WebSocket with 1001 (clients
-reconnect to the next process), stops accepting connections, and waits up to 10 seconds for HTTP
-requests and WebSocket handlers to finish (`http.Server.Shutdown` does not track hijacked
-connections, so `realtime.Handler.Wait` does). In development `air` sends SIGINT before each
-restart.
+## Scaling and known limitations
 
-## Scaling
-
-One instance for now. Running several would require sticky routing by room code or a
-cross-instance channel (`LISTEN/NOTIFY` is supported by bun's `pgdriver`).
+- A single instance. Several would need sticky routing by room code or a cross-instance channel
+  (`LISTEN/NOTIFY`, supported by bun's `pgdriver`).
+- Reveal confirmations ("Entendi") live in the actor's memory: a room reloaded during the reveal
+  asks its players to confirm again.
+- `players.last_seen_at` is set on joining only: presence lives in the actor.
+- No metrics or alerts (logs only, `docker compose logs`) and no database backups (decided: rooms
+  last at most 24 hours, the catalog is in the repository).
