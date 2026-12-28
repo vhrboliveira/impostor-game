@@ -2,20 +2,20 @@
 # Keeps the server reachable only through Cloudflare. Run with sudo; safe to run again (cron).
 #
 # 1. Downloads Cloudflare's IP ranges and the Authenticated Origin Pulls CA.
-# 2. Renders, under generated/:
-#    - traefik/traefik.yml        static config (X-Forwarded-For trusted only from Cloudflare)
-#    - traefik/dynamic/*.yml      routes, Cloudflare IP allow list, TLS (origin cert + mTLS)
-#    - api.env                    TRUSTED_PROXIES of the API (Traefik + Cloudflare)
+# 2. Renders:
+#    - generated/traefik.yml         static config (X-Forwarded-For trusted only from Cloudflare)
+#    - generated/cloudflare-ips.txt  the ranges, one per line, for the apps behind the proxy
+#    - dynamic/{cloudflare,tls}.yml  Cloudflare IP allow list, TLS (origin cert + mTLS)
 # 3. Allows tcp/443 in ufw only from those ranges (rules tagged "cloudflare-https").
-# 4. Restarts Traefik / recreates the API when their config changed and they are running.
+# 4. Restarts Traefik when its config changed and it is running.
 
 # Stop on any error, unset variable or failed command in a pipeline, also inside $(...).
 set -euo pipefail
 shopt -s inherit_errexit
 
-# Work from deploy/, wherever the script is called from (cron included).
+# Work from the proxy folder, wherever the script is called from (cron included).
 cd "$(dirname "$0")/.."
-deploy_dir=$(pwd)
+proxy_dir=$(pwd)
 
 # Prints an error and stops.
 die() { echo "cloudflare.sh: $*" >&2; exit 1; }
@@ -27,22 +27,10 @@ command -v openssl >/dev/null || die "openssl is missing"
 command -v ufw >/dev/null || die "ufw is missing"
 [[ $(ufw status) == "Status: active"* ]] || die "ufw is inactive: do the firewall step of README.md first"
 
-# Gateway of the "edge" network in compose.yml: where Traefik's requests reach the API from.
-readonly edge_gateway=172.30.10.1
-# Fixed addresses of the api and web containers on "edge" (compose.yml).
-readonly api_addr=172.30.10.10
-readonly web_addr=172.30.10.11
 # Comment that marks the ufw rules managed by this script.
 readonly tag=cloudflare-https
 
-# APP_DOMAIN from .env, without sourcing it (it also holds the database password).
-[[ -f .env ]] || die ".env is missing: copy .env.example"
-# Last APP_DOMAIN= line, without spaces or quotes.
-domain=$(sed -n 's/^APP_DOMAIN=//p' .env | tail -n 1 | tr -d '[:space:]"'"'")
-# Only a plain host name goes into the Traefik rules.
-[[ $domain =~ ^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] || die "APP_DOMAIN in .env is not a host name: '$domain'"
-
-# The Cloudflare Origin Certificate must be in place (README.md, step 5).
+# The Cloudflare Origin Certificate must be in place (README.md, step 4).
 [[ -s secrets/traefik/origin.pem && -s secrets/traefik/origin.key ]] ||
   die "secrets/traefik/origin.pem and origin.key are missing (Cloudflare Origin Certificate, see README.md)"
 # Both must be PEM that Traefik can load (a "-----BEGIN" line indented by the editor is not), and
@@ -93,11 +81,11 @@ yaml_list() { # indent, then one "- value" per range
   while read -r cidr; do printf '%s- "%s"\n' "$indent" "$cidr"; done <<<"$all"
 }
 
-mkdir -p "$tmp/traefik/dynamic"
+mkdir -p "$tmp/generated" "$tmp/dynamic"
 
 # Traefik static config: the :443 entry point, Cloudflare as the only trusted forwarder, the ping
 # used by the healthcheck, and the folder of the dynamic files.
-cat >"$tmp/traefik/traefik.yml" <<EOF
+cat >"$tmp/generated/traefik.yml" <<EOF
 # Rendered by scripts/cloudflare.sh: do not edit.
 global:
   checkNewVersion: false
@@ -107,8 +95,7 @@ global:
 
 log:
   level: INFO
-# No access log: the WebSocket URL carries the session token (?token=). The API logs every
-# request without its query string.
+# No access log: the WebSocket URL of Impostor carries the session token (?token=).
 
 entryPoints:
   websecure:
@@ -134,46 +121,21 @@ providers:
     watch: true
 EOF
 
-# Routes: /api and /ws to the API, everything else to the web app, only for APP_DOMAIN and only
-# from Cloudflare's addresses.
-cat >"$tmp/traefik/dynamic/routes.yml" <<EOF
+# Second line of defence behind ufw, applied to every route by the entry point.
+cat >"$tmp/dynamic/cloudflare.yml" <<EOF
 # Rendered by scripts/cloudflare.sh: do not edit.
 http:
   middlewares:
-    # Second line of defence behind ufw: the connection itself must come from Cloudflare.
+    # The connection itself must come from Cloudflare.
     cloudflare-only:
       ipAllowList:
         sourceRange:
 $(yaml_list "          ")
-
-  routers:
-    api:
-      rule: "Host(\`$domain\`) && (PathPrefix(\`/api/\`) || PathPrefix(\`/ws/\`))"
-      entryPoints: [websecure]
-      service: api
-    web:
-      rule: "Host(\`$domain\`)"
-      entryPoints: [websecure]
-      service: web
-
-  services:
-    api:
-      loadBalancer:
-        servers:
-          - url: "http://$api_addr:8080"
-        healthCheck:
-          path: /readyz
-          interval: 10s
-          timeout: 3s
-    web:
-      loadBalancer:
-        servers:
-          - url: "http://$web_addr:8080"
 EOF
 
 # TLS: the Origin Certificate, unknown host names refused, and Cloudflare's client certificate
 # required ('EOF' quoted: nothing is expanded in it).
-cat >"$tmp/traefik/dynamic/tls.yml" <<'EOF'
+cat >"$tmp/dynamic/tls.yml" <<'EOF'
 # Rendered by scripts/cloudflare.sh: do not edit.
 tls:
   # Listed here so sniStrict matches it (the default certificate does not count for sniStrict);
@@ -198,21 +160,15 @@ tls:
 EOF
 
 # The downloaded CA, mounted into Traefik.
-cp "$tmp/ca.pem" "$tmp/traefik/cloudflare-origin-pull-ca.pem"
+cp "$tmp/ca.pem" "$tmp/generated/cloudflare-origin-pull-ca.pem"
 
-# TRUSTED_PROXIES of the API: the edge gateway (Traefik) followed by every Cloudflare range,
-# comma-separated.
-{
-  echo "# Rendered by scripts/cloudflare.sh: do not edit."
-  printf 'TRUSTED_PROXIES=%s' "$edge_gateway"
-  while read -r cidr; do printf ',%s' "$cidr"; done <<<"$all"
-  echo
-} >"$tmp/api.env"
+# For apps that must know Cloudflare's addresses to read X-Forwarded-For.
+echo "$all" >"$tmp/generated/cloudflare-ips.txt"
 
 # Installs a rendered file when it differs; prints its name when it changed.
 install_file() {
   local rel=$1 mode=$2
-  local src="$tmp/$rel" dst="generated/$rel"
+  local src="$tmp/$rel" dst="$rel"
   # Same content: leave the file (and its timestamp) alone.
   if [[ -f $dst ]] && cmp -s "$src" "$dst"; then return; fi
   mkdir -p "$(dirname "$dst")"
@@ -222,11 +178,11 @@ install_file() {
 
 # Install every rendered file; $changed lists the ones that changed.
 changed=$(
-  install_file traefik/traefik.yml 644
-  install_file traefik/dynamic/routes.yml 644
-  install_file traefik/dynamic/tls.yml 644
-  install_file traefik/cloudflare-origin-pull-ca.pem 644
-  install_file api.env 644
+  install_file generated/traefik.yml 644
+  install_file generated/cloudflare-origin-pull-ca.pem 644
+  install_file generated/cloudflare-ips.txt 644
+  install_file dynamic/cloudflare.yml 644
+  install_file dynamic/tls.yml 644
 )
 
 # ufw: add the current ranges first, then drop the stale ones, so 443 never closes for Cloudflare.
@@ -249,17 +205,13 @@ if [[ -z $changed ]]; then
   exit 0
 fi
 echo "cloudflare.sh: updated:"
-sed 's/^/  generated\//' <<<"$changed"
+sed 's/^/  /' <<<"$changed"
 
 # True when the compose service is running.
-running() { [[ -n $(docker compose --project-directory "$deploy_dir" ps --status running -q "$1" 2>/dev/null) ]]; }
+running() { [[ -n $(docker compose --project-directory "$proxy_dir" ps --status running -q "$1" 2>/dev/null) ]]; }
 
-# Routes and TLS files are reloaded by Traefik on their own; the static config, the CA (a file
-# mount) and the API's environment need a restart.
-if grep -qE '^traefik/(traefik\.yml|cloudflare-origin-pull-ca\.pem)$' <<<"$changed" && running traefik; then
-  docker compose --project-directory "$deploy_dir" restart traefik
-fi
-# The API reads TRUSTED_PROXIES only at startup: recreate it (without touching its dependencies).
-if grep -qx 'api.env' <<<"$changed" && running api; then
-  docker compose --project-directory "$deploy_dir" up -d --no-deps api
+# The dynamic files are reloaded by Traefik on their own; the static config and the CA (file mounts)
+# need a restart.
+if grep -qE '^generated/(traefik\.yml|cloudflare-origin-pull-ca\.pem)$' <<<"$changed" && running traefik; then
+  docker compose --project-directory "$proxy_dir" restart traefik
 fi

@@ -1,4 +1,5 @@
-# Production stack: Traefik (TLS, Cloudflare only) -> web (nginx) and api (Go) -> postgres.
+# Production stack: web (nginx) and api (Go) -> postgres. The shared Traefik (proxy repository)
+# reaches web and api by their fixed addresses on "edge".
 # See README.md in this folder. Run every command from this folder.
 
 name: impostor
@@ -31,31 +32,6 @@ x-server: &server
     - ./secrets/postgres/ca.crt:/certs/postgres-ca.crt:ro
 
 services:
-  traefik:
-    image: traefik:v3.7.20@sha256:8301d6f60957a422f98918aacf2b01482abde3e74ead3719aabdb7c64045fe28
-    restart: unless-stopped
-    # On the host network, so ufw rules (INPUT chain) decide who reaches :443. Ports published by
-    # Docker would bypass ufw. Traefik reaches web and api by their fixed addresses on "edge".
-    network_mode: host
-    logging: *logging
-    <<: *hardening
-    cap_add: [NET_BIND_SERVICE]
-    volumes:
-      # Rendered by scripts/cloudflare.sh (Cloudflare IP ranges, domain).
-      - ./generated/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
-      - ./generated/traefik/dynamic:/etc/traefik/dynamic:ro
-      - ./generated/traefik/cloudflare-origin-pull-ca.pem:/etc/traefik/cloudflare-origin-pull-ca.pem:ro
-      # Cloudflare Origin Certificate (origin.pem, origin.key).
-      - ./secrets/traefik:/etc/traefik/origin:ro
-    healthcheck:
-      test: ["CMD", "traefik", "healthcheck", "--ping"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-    depends_on:
-      - web
-      - api
-
   web:
     build:
       context: ${WEB_DIR:-../../web}
@@ -72,7 +48,8 @@ services:
   api:
     <<: *server
     restart: unless-stopped
-    # TRUSTED_PROXIES: Traefik (the edge gateway) and Cloudflare, rendered by scripts/cloudflare.sh.
+    # TRUSTED_PROXIES: Traefik (the edge gateway) and Cloudflare, rendered by
+    # scripts/trusted-proxies.sh.
     env_file:
       - ./generated/api.env
     environment:

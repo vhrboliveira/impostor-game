@@ -1,5 +1,5 @@
 # Production settings and secrets live only on the server.
 .env
 secrets/
-# Rendered by scripts/cloudflare.sh.
+# Rendered by scripts/trusted-proxies.sh.
 generated/

@@ -1,0 +1,34 @@
+# Reverse proxy shared by every app of the server: Traefik (TLS, Cloudflare only).
+# See README.md. Run every command from this folder.
+
+name: proxy
+
+services:
+  traefik:
+    image: traefik:v3.7.20@sha256:8301d6f60957a422f98918aacf2b01482abde3e74ead3719aabdb7c64045fe28
+    restart: unless-stopped
+    # On the host network, so ufw rules (INPUT chain) decide who reaches :443. Ports published by
+    # Docker would bypass ufw. Traefik reaches each app by its fixed address (README.md, "Add an app").
+    network_mode: host
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      # Rendered by scripts/cloudflare.sh.
+      - ./generated/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./generated/cloudflare-origin-pull-ca.pem:/etc/traefik/cloudflare-origin-pull-ca.pem:ro
+      # cloudflare.yml and tls.yml (scripts/cloudflare.sh) plus one route file per app.
+      - ./dynamic:/etc/traefik/dynamic:ro
+      # Cloudflare Origin Certificate (origin.pem, origin.key).
+      - ./secrets/traefik:/etc/traefik/origin:ro
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

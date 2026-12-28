@@ -1,0 +1,4 @@
+# Certificate keys live only on the server.
+secrets/
+# Rendered by scripts/cloudflare.sh.
+generated/

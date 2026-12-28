@@ -1,0 +1,27 @@
+# Route of this app in the shared Traefik. scripts/deploy.sh fills in the domain and installs it as
+# dynamic/impostor.yml of the proxy, where router and service names are shared by every app.
+http:
+  routers:
+    impostor-api:
+      rule: "Host(`__APP_DOMAIN__`) && (PathPrefix(`/api/`) || PathPrefix(`/ws/`))"
+      entryPoints: [websecure]
+      service: impostor-api
+    impostor-web:
+      rule: "Host(`__APP_DOMAIN__`)"
+      entryPoints: [websecure]
+      service: impostor-web
+
+  # Fixed addresses of the containers on "edge" (compose.yml).
+  services:
+    impostor-api:
+      loadBalancer:
+        servers:
+          - url: "http://172.30.10.10:8080"
+        healthCheck:
+          path: /readyz
+          interval: 10s
+          timeout: 3s
+    impostor-web:
+      loadBalancer:
+        servers:
+          - url: "http://172.30.10.11:8080"
