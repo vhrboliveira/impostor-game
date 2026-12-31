@@ -164,6 +164,43 @@ func TestSelectTheme_StartsTheRevealWithOneImpostor(t *testing.T) {
 	assert.Equal(t, 1, impostors)
 }
 
+func TestSelectTheme_PrefersTheQuestionsTheRoomUsedLess(t *testing.T) {
+	cases := []struct {
+		name      string
+		timesUsed []int
+		always    []int64 // question ids the draw must hold
+		never     []int64
+	}{
+		{name: "enough unused ones", timesUsed: []int{1, 0, 1, 0, 0}, always: []int64{1, 3, 4}, never: []int64{0, 2}},
+		{name: "too few unused ones", timesUsed: []int{1, 1, 0, 2, 1}, always: []int64{2}, never: []int64{3}},
+		{name: "all used", timesUsed: []int{2, 1, 1, 2, 1}, always: []int64{1, 2, 4}, never: []int64{0, 3}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			questions := make([]Question, len(tc.timesUsed))
+			for i, n := range tc.timesUsed {
+				questions[i] = Question{ID: int64(i), Text: "?", TimesUsed: n}
+			}
+			tb := newTableWith(t, func(f *fakeLiveStore) {
+				f.candidates[1] = RoundCandidates{Words: wordList(11, "Pizza", "Sushi", "Lasanha", "Pastel"), Questions: questions}
+			})
+
+			tb.selectTheme(1)
+
+			require.Len(t, tb.store.began, 1)
+			var drawn []int64
+			for _, turn := range tb.store.began[0].Turns {
+				drawn = append(drawn, turn.QuestionID)
+			}
+			assert.Len(t, drawn, 3)
+			assert.Subset(t, drawn, tc.always)
+			for _, id := range tc.never {
+				assert.NotContains(t, drawn, id)
+			}
+		})
+	}
+}
+
 func TestSelectTheme_RandomSkipsUnavailableThemes(t *testing.T) {
 	for range 5 { // the shuffle order depends on the seed; every order must end on a usable theme
 		tb := newTable(t)

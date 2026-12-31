@@ -28,7 +28,7 @@ proxy_dir=${proxy_dir:-/opt/proxy}
 # WEB_DIR from .env (last value, quotes removed), without sourcing it.
 web_dir=$(sed -n 's/^WEB_DIR=//p' .env | tail -n 1 | tr -d '"'"'")
 # Default: the web repository next to this one.
-web_dir=${web_dir:-../../web}
+web_dir=${web_dir:-../../impostor-game-web}
 [[ -d $web_dir/.git ]] || die "web repository not found at $web_dir (WEB_DIR in .env)"
 
 # Fetch the latest code of both repositories, unless --no-pull.

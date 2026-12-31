@@ -89,10 +89,16 @@ actor asks for).
 
 ## Content catalog
 
-`cmd/seed` upserts `internal/content/data` (idempotent). `Catalog.Validate` checks slugs, kinds,
-lengths and duplicates; `ValidateForRelease` (`make seed ARGS=-release`, also run by a test of the
-shipped catalog) requires 20 questions available per theme. A question without a theme is generic
-for every theme of its kind (`words` or `players`).
+`cmd/seed` upserts `internal/content/data` (idempotent). It never deletes: content removed from the
+files only leaves when the database is recreated. `Catalog.Validate` checks slugs, kinds, lengths
+and duplicates (a question text is unique in the whole catalog, so themes never share one);
+`ValidateForRelease` (`make seed ARGS=-release`, also run by a test of the shipped catalog)
+requires 20 questions available per theme. A question without a theme is generic for every theme
+of its kind (`words` or `players`); the shipped catalog has none, because every question must make
+sense for every word of its theme.
+
+A round draws its questions at random among the ones the room used the least, so they only repeat
+once the theme runs out of fresh ones. Words never repeat in a room.
 
 ## Scaling and known limitations
 

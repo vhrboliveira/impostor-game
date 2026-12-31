@@ -1,6 +1,7 @@
 package room
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"slices"
@@ -17,8 +18,8 @@ const (
 	endedByTimeout  = "timeout"
 )
 
-// errThemeUnavailable means a theme cannot feed a new round: no unused word, or fewer
-// questions than players.
+// errThemeUnavailable means a theme cannot feed a new round: fewer than
+// game.MinGuessWords unused words, or fewer questions than players.
 var errThemeUnavailable = errors.New("theme unavailable")
 
 // selectTheme starts the round with the theme the host picked (or a random one): it draws the
@@ -110,6 +111,8 @@ func (a *actor) beginRound(round *RoundState, theme Theme, drawn bool, players [
 	}
 	questions := slices.Clone(candidates.Questions)
 	a.rng.Shuffle(len(questions), func(i, j int) { questions[i], questions[j] = questions[j], questions[i] })
+	// Stable, so questions used equally often keep the shuffled order.
+	slices.SortStableFunc(questions, func(a, b Question) int { return cmp.Compare(a.TimesUsed, b.TimesUsed) })
 	for i, pair := range ring {
 		params.Turns = append(params.Turns, PlannedTurn{
 			AskerID:    string(pair.Asker),

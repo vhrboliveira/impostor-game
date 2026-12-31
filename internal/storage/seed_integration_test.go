@@ -10,6 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/vhrboliveira/impostor-game/internal/content"
+	"github.com/vhrboliveira/impostor-game/internal/game"
 	"github.com/vhrboliveira/impostor-game/internal/storage"
 )
 
@@ -38,18 +39,17 @@ func TestSeedCatalog_WritesTheCatalogAndIsIdempotent(t *testing.T) {
 func TestSeedCatalog_KeepsGenericQuestionsWithoutATheme(t *testing.T) {
 	ctx := context.Background()
 	db := newMigratedDB(t)
-	catalog, err := content.Load()
-	require.NoError(t, err)
-	require.NoError(t, storage.SeedCatalog(ctx, db, catalog))
 
-	generic, err := db.NewSelect().Model((*storage.Question)(nil)).Where("theme_id IS NULL").Count(ctx)
-	require.NoError(t, err)
+	require.NoError(t, storage.SeedCatalog(ctx, db, content.Catalog{
+		Themes: []content.Theme{{Slug: "foods", Name: "Comidas", Kind: game.ThemeKindWords, Words: []string{"Pizza"}}},
+		Questions: []content.Question{
+			{Kind: game.ThemeKindWords, Text: "Genérica?"},
+			{Kind: game.ThemeKindWords, ThemeSlug: "foods", Text: "Do tema?"},
+		},
+	}))
 
-	expected := 0
-	for _, q := range catalog.Questions {
-		if q.ThemeSlug == "" {
-			expected++
-		}
-	}
-	assert.EqualValues(t, expected, generic)
+	var generic []storage.Question
+	require.NoError(t, db.NewSelect().Model(&generic).Where("theme_id IS NULL").Scan(ctx))
+	require.Len(t, generic, 1)
+	assert.Equal(t, "Genérica?", generic[0].Text)
 }

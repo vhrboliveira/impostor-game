@@ -138,7 +138,7 @@ func (c Catalog) Validate() error {
 			}
 		}
 
-		key := string(q.Kind) + "|" + q.ThemeSlug + "|" + normalize(q.Text)
+		key := normalize(q.Text)
 		if seenQuestions[key] {
 			errs = append(errs, fmt.Errorf("%s: duplicated question %q", where, q.Text))
 		}

@@ -52,8 +52,8 @@ access log is off, nginx's too, and the API logs paths without query strings.
 | `secrets/postgres/{ca.crt,server.crt,server.key}` | **no** | from `postgres-certs.sh` |
 | `generated/` | **no** | from `trusted-proxies.sh` (do not edit) |
 
-The web image is built from `../../web/Dockerfile` (nginx config in `web/nginx/`, with the headers
-listed in the web README's "Hosting" section).
+The web image is built from `../../impostor-game-web/Dockerfile` (nginx config in
+`impostor-game-web/nginx/`, with the headers listed in the web README's "Hosting" section).
 
 ## 1. Proxy (once)
 
@@ -69,20 +69,20 @@ must be able to write to `/opt/proxy/dynamic`.
 ```bash
 sudo install -d -o "$USER" -g "$USER" /opt/impostor
 cd /opt/impostor
-git clone git@github.com:vhrboliveira/impostor-game.git server
-git clone https://github.com/vhrboliveira/impostor-game-web.git web
+git clone git@github.com:vhrboliveira/impostor-game.git
+git clone https://github.com/vhrboliveira/impostor-game-web.git
 ```
 
 For private repositories, add a read-only **deploy key** (GitHub → repo → Settings → Deploy keys)
-for each one and clone over SSH. `deploy.sh` expects the web repo at `../../web` from this folder
-(`WEB_DIR` in `.env` changes it).
+for each one and clone over SSH. `deploy.sh` expects the web repo at `../../impostor-game-web` from
+this folder (`WEB_DIR` in `.env` changes it).
 
-`server/docker-compose.yml` is the development database: do not run it on the VPS.
+`impostor-game/docker-compose.yml` is the development database: do not run it on the VPS.
 
 ## 3. Settings
 
 ```bash
-cd /opt/impostor/server/deploy
+cd /opt/impostor/impostor-game/deploy
 cp .env.example .env
 chmod 600 .env
 nano .env
@@ -120,7 +120,7 @@ when Cloudflare's ranges changed:
 ```bash
 sudo tee /etc/cron.d/impostor-trusted-proxies >/dev/null <<EOF
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-37 4 * * 1 $USER /opt/impostor/server/deploy/scripts/trusted-proxies.sh 2>&1 | logger -t impostor-trusted-proxies
+37 4 * * 1 $USER /opt/impostor/impostor-game/deploy/scripts/trusted-proxies.sh 2>&1 | logger -t impostor-trusted-proxies
 EOF
 ```
 
@@ -147,7 +147,7 @@ curl -skI --resolve impostor.vhrbo.tech:443:127.0.0.1 https://impostor.vhrbo.tec
 
 sudo ss -tlnp   # besides 127.0.0.x: only sshd (22) and traefik (443)
 
-cd /opt/impostor/server/deploy && docker compose logs --tail 20 api
+cd /opt/impostor/impostor-game/deploy && docker compose logs --tail 20 api
 # "client" in the request logs is the real public IP of whoever played, not a Cloudflare address
 ```
 
@@ -155,7 +155,7 @@ Then play a short match with two or three phones (including one on mobile data).
 
 ## Operations
 
-Run from `/opt/impostor/server/deploy`.
+Run from `/opt/impostor/impostor-game/deploy`.
 
 | Task | Command |
 | --- | --- |
@@ -192,13 +192,13 @@ compose project and the app at `vhrbo.tech`). The site is down only between step
 # 1. Proxy: clone it (its README, step 3), reuse the Origin Certificate, render the config.
 cd /opt/proxy
 sudo install -d -m 700 secrets
-sudo cp -a /opt/impostor/server/deploy/secrets/traefik secrets/
+sudo cp -a /opt/impostor/impostor-game/deploy/secrets/traefik secrets/
 sudo rm /etc/cron.d/impostor-cloudflare
 sudo scripts/cloudflare.sh
 docker compose create          # created, not started: the old Traefik still holds :443
 
 # 2. This repository: new files, then the folder that used to belong to root.
-cd /opt/impostor/server && git pull --ff-only && cd deploy
+cd /opt/impostor/impostor-game && git pull --ff-only && cd deploy
 sudo chown -R "$USER" generated
 
 # 3. Domain.

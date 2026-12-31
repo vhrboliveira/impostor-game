@@ -163,10 +163,11 @@ type Word struct {
 	Text string
 }
 
-// Question is a candidate question for a round.
+// Question is a candidate question for a round. TimesUsed counts the turns of the room that had it.
 type Question struct {
-	ID   int64
-	Text string
+	ID        int64
+	Text      string
+	TimesUsed int
 }
 
 // RoundCandidates is what a theme can offer to a new round in this room: its words never used
@@ -283,7 +284,7 @@ type LiveStore interface {
 	// StartVoting moves the round from the discussion to the voting, which ends at deadline.
 	StartVoting(ctx context.Context, roundID string, deadline time.Time) error
 
-	// CastVote records a vote. Votes are final.
+	// CastVote records a vote, replacing the voter's previous one.
 	CastVote(ctx context.Context, roundID, voterID, targetID string, now time.Time) error
 
 	// LoadGuessWords returns the words of a theme that no round of the room other than roundID

@@ -241,7 +241,8 @@ func (r *Rooms) StartMatch(ctx context.Context, params room.StartMatchParams) (r
 }
 
 // LoadRoundCandidates returns the words of the theme never used in any round of the room (none
-// for a players theme) and the questions of the theme plus the generic ones of its kind.
+// for a players theme) and the questions of the theme plus the generic ones of its kind, each with
+// how many turns of the room had it.
 func (r *Rooms) LoadRoundCandidates(ctx context.Context, roomID string, theme room.Theme) (room.RoundCandidates, error) {
 	var candidates room.RoundCandidates
 
@@ -265,18 +266,23 @@ func (r *Rooms) LoadRoundCandidates(ctx context.Context, roomID string, theme ro
 		}
 	}
 
-	var questions []Question
-	if err := r.db.NewSelect().Model(&questions).
-		Where("kind = ?", string(theme.Kind)).
+	timesUsed := r.db.NewSelect().Model((*Turn)(nil)).
+		ColumnExpr("count(*)").
+		Join("JOIN rounds AS rd ON rd.id = tn.round_id").
+		Join("JOIN matches AS m ON m.id = rd.match_id").
+		Where("m.room_id = ?", roomID).
+		Where("tn.question_id = q.id")
+
+	if err := r.db.NewSelect().Model((*Question)(nil)).
+		Column("q.id", "q.text").
+		ColumnExpr("(?) AS times_used", timesUsed).
+		Where("q.kind = ?", string(theme.Kind)).
 		WhereGroup(" AND ", func(q *bun.SelectQuery) *bun.SelectQuery {
-			return q.Where("theme_id = ?", theme.ID).WhereOr("theme_id IS NULL")
+			return q.Where("q.theme_id = ?", theme.ID).WhereOr("q.theme_id IS NULL")
 		}).
-		Order("id").
-		Scan(ctx); err != nil {
+		Order("q.id").
+		Scan(ctx, &candidates.Questions); err != nil {
 		return room.RoundCandidates{}, fmt.Errorf("read questions: %w", err)
-	}
-	for _, q := range questions {
-		candidates.Questions = append(candidates.Questions, room.Question{ID: q.ID, Text: q.Text})
 	}
 	return candidates, nil
 }
@@ -420,7 +426,8 @@ func (r *Rooms) StartVoting(ctx context.Context, roundID string, deadline time.T
 	return expectOneRow(res, err, "start voting")
 }
 
-// CastVote records a vote. The primary key (round, voter) makes votes final.
+// CastVote records a vote. The primary key (round, voter) keeps one per player: a new vote
+// replaces the previous one.
 func (r *Rooms) CastVote(ctx context.Context, roundID, voterID, targetID string, now time.Time) error {
 	vote := &Vote{RoundID: roundID, VoterID: voterID, TargetID: &targetID, CastAt: now}
 	if _, err := r.db.NewInsert().Model(vote).

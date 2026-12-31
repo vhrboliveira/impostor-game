@@ -2,171 +2,6 @@
   "questions": [
     {
       "kind": "words",
-      "themeSlug": "",
-      "text": "Você levaria isso numa viagem?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso costuma agradar a maioria das pessoas?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Em que momento do dia você mais pensa nisso?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Dá para encontrar isso perto da sua casa?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "foods",
-      "text": "Isso é mais doce ou mais salgado?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "",
-      "text": "Essa pessoa costuma chegar atrasada?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "",
-      "text": "Essa pessoa sobreviveria numa ilha deserta?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "",
-      "text": "Essa pessoa costuma exagerar nas histórias?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso combina mais com verão ou com inverno?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Se isso fosse um animal, qual seria?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso faz algum barulho?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Você usaria isso num casamento?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso é mais útil ou mais bonito?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Dá para viver um mês sem isso?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso tem cheiro de quê?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Que cor isso teria se fosse uma emoção?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso seria um bom presente para a sogra?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Se isso fosse um personagem de desenho, quem seria?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso deveria ter um dia só dele?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Você teria medo disso no escuro?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso é mais de criança ou de adulto?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso é mais de festa ou de casa tranquila?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Dá para fazer isso de pijama?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso já foi moda? Vai voltar?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso tem cara de domingo, de segunda ou de sexta?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Se isso fosse um clima, qual seria?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Você compraria isso na padaria da esquina ou numa loja de luxo?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Se isso pudesse falar, o que diria primeiro?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso é mais de ver ou de fazer?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Qual é a versão ruim disso?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Isso ficaria bem como tatuagem?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Você daria isso de presente para quem menos gosta?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "",
-      "text": "Se você fechar os olhos, que gosto isso tem?"
-    },
-    {
-      "kind": "words",
       "themeSlug": "foods",
       "text": "Isso vai bem no café da manhã?"
     },
@@ -178,32 +13,27 @@
     {
       "kind": "words",
       "themeSlug": "foods",
-      "text": "Isso é mais de comida de rua ou de restaurante?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "foods",
       "text": "Quem faz isso melhor: a avó ou um chef famoso?"
     },
     {
       "kind": "words",
       "themeSlug": "foods",
-      "text": "Isso sobra na geladeira ou acaba na hora?"
+      "text": "Isso costuma sobrar ou acaba na hora?"
     },
     {
       "kind": "words",
       "themeSlug": "foods",
-      "text": "Você pediria isso num primeiro encontro?"
+      "text": "Você serviria isso para uma visita importante?"
     },
     {
       "kind": "words",
       "themeSlug": "foods",
-      "text": "Isso faz você lembrar de alguma festa da infância?"
+      "text": "Isso combina com festa de criança?"
     },
     {
       "kind": "words",
       "themeSlug": "foods",
-      "text": "Dá para derrubar isso na roupa de festa?"
+      "text": "Isso faz muita sujeira na hora de comer?"
     },
     {
       "kind": "words",
@@ -213,42 +43,207 @@
     {
       "kind": "words",
       "themeSlug": "foods",
-      "text": "Qual molho combinaria com isso?"
+      "text": "O que você colocaria por cima disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Que bebida você tomaria junto com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você sabe fazer isso em casa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Isso continua bom no dia seguinte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Isso mata a fome ou só engana?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você divide isso com alguém ou quer tudo para você?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Qual foi o melhor lugar em que você já comeu isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você pediria isso por delivery?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Dá para comer isso todo dia sem enjoar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Quantas porções disso você conseguiria empilhar sem derrubar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Que comida você nunca misturaria com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Um pintor que só pinta isso a vida inteira fica famoso ou passa fome?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você acharia estranho conhecer alguém que nunca experimentou isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Se isso caísse no chão da sua cozinha, você ainda comeria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Se você tivesse o superpoder de voar, mas só pudesse comer isso para sempre, toparia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Um restaurante chique teria coragem de colocar isso no cardápio?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Quantos dias você aguentaria morando numa casa feita disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você mergulharia numa piscina cheia disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Em que ocasião servir isso seria um desastre?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Quem da sala roubaria isso do prato dos outros?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Se isso se candidatasse a presidente, ganharia a eleição?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você perdoaria alguém que comeu isso e não guardou nada para você?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Dá para comer isso escondido numa reunião sem ninguém notar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Como você explicaria isso para um extraterrestre com fome?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Isso é motivo suficiente para furar a dieta?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Qual foi a pior versão disso que você já encarou?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Que nome chique um restaurante metido daria para isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Isso curaria um coração partido?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Quanto tempo isso duraria perto de um cachorro esperto?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você comeria isso na cama?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você come isso devagar ou vai com tudo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Na hora de escolher isso, tamanho importa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Pedir isso num primeiro encontro pega bem ou pega mal?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "foods",
+      "text": "Você aguentaria um ano sem comer isso?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse bicho sobreviveria a uma festa de aniversário?"
+      "text": "Esse animal caberia dentro de uma mochila?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse animal seria um bom chefe?"
+      "text": "Você faria carinho nesse animal?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse bicho acordaria cedo ou dormiria até tarde?"
+      "text": "Dá para ter esse animal em casa?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse animal seria um bom colega de trabalho?"
+      "text": "Você já viu esse animal ao vivo?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse bicho ganharia uma briga contra um gato?"
+      "text": "Esse animal é mais fofo ou mais assustador?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse animal seria melhor como pet ou no zoológico?"
+      "text": "Esse animal seria um bom mascote de time?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse bicho sabe dançar?"
+      "text": "Quem da sala tem o jeito desse animal?"
     },
     {
       "kind": "words",
@@ -258,22 +253,147 @@
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse bicho seria o mais barulhento da casa?"
+      "text": "Esse animal aparece mais em desenho ou em documentário?"
     },
     {
       "kind": "words",
       "themeSlug": "animals",
-      "text": "Esse animal reclamaria da comida do jantar?"
+      "text": "Se esse animal fosse seu chefe, como ele seria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "O que esse animal faria se entrasse nesta sala agora?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal viveria bem numa cidade grande?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Que nome você daria a esse animal?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal aguentaria um frio de rachar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Se esse animal tivesse uma playlist, que estilo de música tocaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Você estranharia se um adulto tivesse medo desse animal?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Quantas curtidas teria uma foto sua abraçando esse animal?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Quem venceria a briga: um dinossauro ou 100 desses animais juntos?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Você encararia 20 desses do tamanho de uma galinha ou uma galinha do tamanho desse animal?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal ficaria mais estiloso de chapéu ou de boné?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "O que você faria se alguém escondesse esse animal no seu guarda-roupa de brincadeira?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Uma máscara de luta livre desse animal assustaria o adversário?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal seria bom motorista de aplicativo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Que desculpa esse animal daria para chegar atrasado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Se esse animal falasse, reclamaria de quê?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal sobreviveria a um almoço de domingo com a sua família?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal tem cara de fofoqueiro ou de quem guarda segredo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Quem da sala perderia uma corrida para esse animal?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Num filme, esse animal seria o herói, o vilão ou o amigo engraçado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "De que signo esse animal seria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Se você acordasse no corpo desse animal, o que faria primeiro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal passaria numa entrevista de emprego?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Você deixaria esse animal dormir na sua cama?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal mandaria bem na pista de dança?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "animals",
+      "text": "Esse animal ficaria bem numa tatuagem?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Quem vai mais a esse lugar: os jovens ou os mais velhos?"
+      "text": "Esse lugar é mais frequentado por jovens ou por pessoas mais velhas?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Dá para passar uma tarde inteira aqui sem fazer nada?"
+      "text": "Dá para passar uma tarde inteira nesse lugar?"
     },
     {
       "kind": "words",
@@ -283,42 +403,167 @@
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Qual é a trilha sonora perfeita para esse lugar?"
+      "text": "Que música combina com esse lugar?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "O que você levaria escondido nesse lugar?"
+      "text": "É fácil se perder nesse lugar?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Esse lugar é melhor de dia ou de noite?"
+      "text": "O que não pode faltar na bolsa para ir a esse lugar?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Quem é mais provável de se perder aqui?"
+      "text": "Daria para tirar um cochilo nesse lugar?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Esse lugar combina com um primeiro encontro?"
+      "text": "Esse lugar costuma ser silencioso ou barulhento?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "O que não pode faltar na mochila para ir a esse lugar?"
+      "text": "Que roupa você usaria para ir a esse lugar?"
     },
     {
       "kind": "words",
       "themeSlug": "places",
-      "text": "Em qual desses lugares você mais pensaria em tirar um cochilo?"
+      "text": "Quando foi a última vez que você esteve nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Você iria a esse lugar sem companhia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Você levaria uma criança a esse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Esse lugar costuma ter fila?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "O que é falta de educação fazer nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "As pessoas vão a esse lugar por prazer ou por obrigação?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Quem da sala mais vai a esse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Que frase você mais escuta nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Você faria sua festa de aniversário nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Qual é o barulho mais alto que dá para ouvir nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Você comeria um lanche que levou de casa nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Que tipo de pessoa aceitaria trabalhar nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Quantas selfies você acha que tiram nesse lugar por dia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Se você cobrasse ingresso para esse lugar, alguém pagaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Dá para arranjar um namoro nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Ficar preso uma noite inteira nesse lugar seria aventura ou pesadelo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Quem da sala seria expulso desse lugar primeiro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Esse lugar seria um bom esconderijo num apocalipse zumbi?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Se você soltasse uma galinha nesse lugar, alguém notaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Dá para dançar nesse lugar sem ser julgado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Que nota você daria para o banheiro desse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Você faria um pedido de casamento nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Soltar um pum nesse lugar passaria despercebido?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "O que as pessoas fazem escondido nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Que mentira você contaria se sua mãe descobrisse que você está nesse lugar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "places",
+      "text": "Quem da sala já deve ter dado uns beijos nesse lugar?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Qual pessoa da sala você chamaria numa emergência dessa profissão?"
+      "text": "Quem da sala tem cara de trabalhar com isso?"
     },
     {
       "kind": "words",
@@ -328,142 +573,467 @@
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Quem tem cara de ser bom nessa profissão?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "professions",
       "text": "Qual é a parte mais chata dessa profissão?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Quem faria um vilão melhor com essa profissão?"
+      "text": "Essa profissão exige mais paciência ou mais coragem?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Essa profissão exige mais paciência ou coragem?"
+      "text": "Quanto tempo você aguentaria nessa profissão?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Quanto tempo você aguentaria trabalhando nisso?"
+      "text": "Quem tem essa profissão costuma acordar cedo?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Essa profissão é mais de manhã cedo ou de madrugada?"
+      "text": "Do que quem tem essa profissão mais reclama?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "Qual filme mostraria essa profissão de forma mais fiel?"
+      "text": "Essa profissão é perigosa?"
     },
     {
       "kind": "words",
       "themeSlug": "professions",
-      "text": "O que quem tem essa profissão nunca conta numa festa?"
+      "text": "Com que frequência você precisa de alguém dessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Muita criança sonha em ter essa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Essa profissão paga bem?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Qual seria o pior erro de alguém dessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Um robô poderia fazer esse trabalho no futuro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Dá para trabalhar de casa nessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Você confiaria em alguém da sala para fazer esse trabalho?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Que matéria da escola mais ajuda nessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Quem tem essa profissão tem boas histórias para contar numa festa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Qual seria o maior mico no primeiro dia nessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Você se casaria com alguém dessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Quem da sala seria demitido dessa profissão em uma semana?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Numa viagem para Marte, valeria a pena levar alguém dessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Que mentira você contaria no currículo para entrar nessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Que pergunta quem tem essa profissão não aguenta mais ouvir em festa de família?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Um cachorro bem treinado daria conta desse trabalho?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Que super-herói desempregado se daria bem nessa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Dá para fazer esse trabalho depois de uma noite sem dormir?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Alguém dessa profissão seria um bom vilão de novela?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Sua mãe contaria para as vizinhas, com orgulho, que você tem essa profissão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "O que alguém dessa profissão levaria escondido do trabalho para casa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Se todo mundo dessa profissão entrasse em greve, em quanto tempo viraria um caos?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Você deixaria alguém dessa profissão entrar na sua casa às 11 da noite?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Uma fantasia dessa profissão faria sucesso no carnaval?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "professions",
+      "text": "Que segredo quem tem essa profissão nunca conta para ninguém?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Qual personagem desse título seria o melhor amigo para uma viagem?"
+      "text": "Essa história é mais de rir, de chorar ou de ficar tenso?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Esse título merece uma continuação ou já está bom assim?"
+      "text": "Dá para assistir a isso com crianças por perto?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Quem da sala se acha o protagonista desse título?"
+      "text": "Você assistiria a uma continuação dessa história?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Qual cena desse título você sabe de cor?"
+      "text": "Quem da sala seria o protagonista dessa história?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Esse título ganharia o Oscar de melhor trilha sonora?"
+      "text": "Você gostaria de morar no mundo dessa história?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Quem da sala faria o vilão dessa história?"
+      "text": "Essa história poderia acontecer na vida real?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Qual é a melhor fala desse título?"
+      "text": "Morre muita gente nessa história?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Você assistiria de novo sem pensar duas vezes?"
+      "text": "Quantas vezes você já assistiu a isso?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Esse título é mais de maratona ou de um filme só?"
+      "text": "Isso é melhor no cinema ou no sofá de casa?"
     },
     {
       "kind": "words",
       "themeSlug": "movies-series",
-      "text": "Qual personagem desse título você seria num grupo de amigos?"
+      "text": "Essa história envelheceu bem?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Os personagens dessa história rendem boas fantasias de carnaval?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Quem da sala nunca deve ter assistido a isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Essa história tem mais ação ou mais conversa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Que objeto dessa história você gostaria de ter?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Os fãs dessa história são exagerados?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Quem da sala dormiria antes da metade dessa história?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Se essa história acontecesse na sua rua, o que mudaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Quanto tempo você sobreviveria dentro dessa história?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Que personagem dessa história seria o pior vizinho?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Se todo mundo nessa história fizesse terapia, ainda haveria história?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Uma versão de novela mexicana dessa história daria certo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Um grupo de WhatsApp resolveria o problema principal dessa história?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Que personagem dessa história você chamaria para um churrasco?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Que ator brasileiro estrelaria uma nova versão dessa história?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Você fingiria que já viu isso para não passar vergonha?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Que personagem dessa história não duraria uma semana no seu emprego?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Dá para explicar essa história só com mímica?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Sua mãe entenderia essa história ou perguntaria quem é quem o tempo todo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Quem da sala chamaria alguém para assistir a isso com segundas intenções?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "movies-series",
+      "text": "Que personagem dessa história é a cara de alguém da sala?"
     },
     {
       "kind": "words",
       "themeSlug": "household",
-      "text": "Isso tem lugar certo na casa ou fica jogado por aí?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Quem da sala demora mais tempo para usar isso?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Isso já quebrou na sua casa de um jeito engraçado?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Você deixaria isso na casa de um amigo sem avisar?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Isso faz barulho de madrugada?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Isso é mais de sala ou de quarto?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Quem da sala brigaria para ficar com isso?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "Isso sobrevive a uma mudança de casa?"
-    },
-    {
-      "kind": "words",
-      "themeSlug": "household",
-      "text": "O que dá para fazer com isso se faltar luz?"
+      "text": "Isso já quebrou na sua casa?"
     },
     {
       "kind": "words",
       "themeSlug": "household",
       "text": "Isso deveria vir com manual de instruções?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Isso dá trabalho para levar numa mudança?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você emprestaria isso para um vizinho?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Com que frequência você limpa isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Dá para se machucar com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você compraria isso de segunda mão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Uma criança pode usar isso sem ajuda?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Isso já existia na casa dos seus bisavós?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Quem da sala cuidaria pior disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Dá para improvisar outra coisa no lugar disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você levaria isso para um acampamento?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você esconderia isso quando chega visita?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você acharia estranho visitar uma casa que não tem isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você herda isso de um tio distante e descobre que é mágico. Que poder isso tem?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Que animal é maior do que isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você se lembra de alguma propaganda disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Seria estranho conhecer alguém que coleciona isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Dá para usar isso como arma contra uma barata?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Se isso falasse, que segredo seu contaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Quem da sala compraria a versão mais cara disso só para se exibir?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Num divórcio, o casal brigaria para ficar com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Um ladrão se daria ao trabalho de levar isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Dar isso de presente de casamento pega bem?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Um gato respeitaria isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Se mudassem isso de lugar, em quanto tempo você notaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Dá para usar isso como chapéu numa emergência?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Dá para segurar isso com uma mão só?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Você usaria isso na frente das visitas?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Quem da sala demora mais tempo usando isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Isso já deu um susto em você no escuro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "household",
+      "text": "Que apelido a pessoa ao seu lado daria para isso?"
     },
     {
       "kind": "words",
@@ -473,147 +1043,1162 @@
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Esse esporte cansa mais o corpo ou a paciência?"
+      "text": "Esse esporte cansa mais o corpo ou a cabeça?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Quem ficaria mais tempo de pé assistindo a esse esporte?"
+      "text": "Esse esporte passa muito na TV?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Esse esporte daria uma boa aposta de churrasco?"
+      "text": "É fácil se machucar nesse esporte?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Qual equipamento desse esporte seria o mais caro?"
+      "text": "Você entende bem as regras desse esporte?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Quem da sala você colocaria no time desse esporte?"
+      "text": "Você já praticou esse esporte?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Esse esporte é mais de celular ou de estádio?"
+      "text": "O Brasil costuma ir bem nesse esporte?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Qual é o palpite mais ousado para esse esporte?"
+      "text": "Quem da sala ganharia de todo mundo nesse esporte?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Quem traria o uniforme mais ridículo para esse esporte?"
+      "text": "Esse esporte é comum nas aulas de educação física?"
     },
     {
       "kind": "words",
       "themeSlug": "sports",
-      "text": "Qual é a melhor torcida desse esporte?"
+      "text": "Dá para praticar esse esporte na chuva?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Sai caro praticar esse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "A torcida desse esporte é animada ou comportada?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Você pagaria para ver uma final desse esporte ao vivo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Ser alto ajuda nesse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Você aguentaria uma hora praticando esse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Esse esporte é mais legal de praticar ou de assistir?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Esse esporte ficaria melhor se todo mundo competisse de salto alto?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Sua avó ganharia de você nesse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Um cachorro solto no meio da disputa estragaria ou melhoraria esse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Que desculpa você daria para fugir desse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Quanto tempo você duraria contra um campeão mundial desse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Se quem perdesse lavasse a louça por um mês, você toparia disputar esse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Dá para praticar esse esporte depois de uma feijoada?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Que lanche combina com assistir a esse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Quem da sala discutiria com o juiz nesse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Esse esporte ficaria mais emocionante no escuro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Esse esporte daria certo na Lua?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Quem da sala compraria o equipamento mais caro sem saber nada desse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Que música tocaria na sua entrada triunfal nesse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Você começaria a praticar esse esporte só para impressionar alguém?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Ouvir esse esporte narrado no rádio seria emocionante ou daria sono?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Você praticaria esse esporte sem camisa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Quem da sala ficaria sem fôlego nos primeiros cinco minutos desse esporte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Dá para praticar esse esporte de pijama?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "sports",
+      "text": "Quem da sala apareceria com o uniforme mais ridículo nesse esporte?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Qual festa combinaria com essa música?"
+      "text": "Isso serve mais para dançar ou para relaxar?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Quem da sala cantaria isso no chuveiro?"
+      "text": "Quem da sala mais gosta disso?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Essa música toca em qual momento do dia?"
+      "text": "Isso faz mais sucesso com os jovens ou com os mais velhos?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Essa música seria a trilha de um filme de terror ou de comédia?"
+      "text": "Alguém sem ritmo consegue se divertir com isso?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Quem da sala dança isso sem vergonha?"
+      "text": "Isso combina com uma viagem de carro?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Essa música ainda toca nos aniversários?"
+      "text": "Isso tem mais a ver com sexta à noite ou com domingo à tarde?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Essa música tem refrão que gruda na cabeça?"
+      "text": "Isso ajuda ou atrapalha na hora de se concentrar?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Quem da sala pediria essa música no karaokê?"
+      "text": "Isso fez parte da sua infância?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Essa música faz você lembrar de algum verão?"
+      "text": "Isso combina com um jantar romântico?"
     },
     {
       "kind": "words",
       "themeSlug": "music",
-      "text": "Quem da sala conhece a letra inteira sem nunca ter ouvido de propósito?"
+      "text": "Que tipo de roupa combina com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Quem da sala passaria vergonha com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso ficaria bem numa festa junina?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Você aguentaria três horas seguidas disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Seus pais gostam disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "O que faz alguém não gostar disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Um extraterrestre gostaria disso ou iria embora na hora?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Quanto você pagaria para o vizinho parar com isso às 3 da manhã?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Quem da sala diria que entende disso sem entender nada?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso funcionaria para conquistar alguém?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Você colocaria isso no seu casamento ou guardaria para o seu enterro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Um cachorro uivaria por causa disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso animaria uma fila de banco?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Quem da sala largaria o emprego para viver disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso salvaria uma festa que está morrendo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Seu chefe se soltaria com isso na festa da firma?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso combina com faxina de sábado de manhã?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Se isso fosse proibido por lei, quem da sala seria preso primeiro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso tem mais cara de tio do churrasco ou de sobrinho descolado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso é melhor em grupo ou sem companhia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Você curtiria isso de porta fechada ou na frente de todo mundo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "music",
+      "text": "Isso merecia um feriado nacional?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Essa bebida combina com qual comida?"
+      "text": "Que comida combina com essa bebida?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Quem da sala pede isso sem nem olhar o cardápio?"
+      "text": "Quem da sala pediria essa bebida sem nem olhar o cardápio?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Essa bebida é mais de domingo ou de sexta?"
+      "text": "Essa bebida combina mais com a manhã, a tarde ou a noite?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Essa bebida daria um bom nome de cachorro?"
+      "text": "Quem da sala levaria essa bebida para um churrasco?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Quem da sala deixa isso gelar até o último segundo?"
+      "text": "Criança pode tomar essa bebida?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Essa bebida é mais de festa ou de tarde tranquila?"
+      "text": "Essa bebida dá energia ou dá sono?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Qual copo seria o ideal para isso?"
+      "text": "Essa bebida mata a sede?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Quem da sala mais tomaria isso num churrasco?"
+      "text": "Dá para fazer essa bebida em casa?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Essa bebida tem gosto de qual infância?"
+      "text": "Quantos copos dessa bebida você aguenta num dia?"
     },
     {
       "kind": "words",
       "themeSlug": "drinks",
-      "text": "Essa bebida funcionaria num encontro às 8 da manhã?"
+      "text": "Essa bebida deixa bigode em quem toma?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida combina mais com praia ou com serra?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Você faria um brinde com essa bebida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida se toma de uma vez ou aos poucos?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida costuma pesar na conta?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Você colocaria açúcar nessa bebida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida é considerada saudável?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Dá para comprar essa bebida em qualquer padaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida já foi culpada por alguma história vergonhosa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Quem da sala colocaria essa bebida numa taça chique só para a foto?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Se saísse essa bebida da torneira da sua casa, você reclamaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Que segredo alguém contaria depois de três copos dessa bebida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida vai melhor com pão na chapa ou com amendoim?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida serve para afogar as mágoas?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Dá para tomar essa bebida numa reunião de trabalho sem levar bronca?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Qual é a pior coisa que dá para misturar com essa bebida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Quem da sala derrubaria essa bebida no sofá novo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "O que o seu dentista diria sobre essa bebida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Um rei da Idade Média gostaria dessa bebida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida daria um bom nome para um cachorro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Quanto tempo essa bebida sobrevive na geladeira de uma casa cheia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Quem da sala engole essa bebida sem fazer careta?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida seria um bom presente para a sogra?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Você tomaria essa bebida às 8 da manhã sem culpa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Essa bebida já fez alguém mandar mensagem para o ex?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "drinks",
+      "text": "Se essa bebida tivesse um slogan sincero, qual seria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Isso combina mais com trabalho ou com festa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Dá para usar isso num casamento sem ninguém estranhar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Em quem da sala isso ficaria mais engraçado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Quantos desses você tem no armário?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você dormiria usando isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você emprestaria isso para alguém da sala?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Isso está na moda ou já passou?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você pagaria caro por isso se fosse de marca?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você usaria isso para malhar?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Com que frequência você lava isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você iria à padaria usando isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você colocaria isso na mala para ir à praia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Por quanto dinheiro você usaria isso todos os dias pelo resto da vida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Que esporte ficaria mais engraçado se todo mundo jogasse usando isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Dá para entrar no cinema com doces escondidos nisso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Uma versão de crochê disso teria feito sucesso nos anos 70?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Quem da sala tem menos chance de ser visto usando isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você daria isso de aniversário para alguém da sala?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Você estranharia alguém que nunca usou isso na vida?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Que profissão poderia ter isso no uniforme?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Um cachorro ficaria bonito usando isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Que super-herói deveria incluir isso no uniforme?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Sua mãe deixaria você sair de casa com isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Quem da sala usaria isso até cair aos pedaços?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Quanto tempo você levaria para perceber que está usando isso ao contrário?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "O que aconteceria se você entrasse no banco usando só isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Isso ajudaria ou atrapalharia numa fuga da polícia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Que celebridade usaria isso sem vergonha nenhuma?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Se isso sumisse do seu varal, de quem você desconfiaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Quanto tempo você leva para tirar isso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Quem da sala já deve ter esquecido isso na casa dos outros?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Se existisse uma versão de comer disso, você provaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Se você perdesse isso no meio da rua, qual seria o tamanho do vexame?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "clothing",
+      "text": "Alguém desfila numa passarela só com isso. Vira moda ou vira piada?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Que barulho esse monstro faz quando chega?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Dá para fugir desse monstro correndo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro seria um bom colega de quarto?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "O que esse monstro pediria numa lanchonete?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Se esse monstro tivesse rede social, o que ele postaria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Quem da sala sobreviveria a um encontro com esse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Quem da sala viraria amigo desse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro é perigoso ou só incompreendido?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Uma criança pequena teria pesadelo com esse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Dá para fazer uma fantasia desse monstro só com coisas de casa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro ganharia uma luta contra um tubarão?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro passaria despercebido no metrô lotado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Que emprego combinaria com esse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro renderia um bom filme de comédia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Você preferiria encontrar esse monstro na floresta ou no banheiro de casa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "De quanto em quanto tempo esse monstro toma banho?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Como seria um encontro romântico com esse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro usaria protetor solar na praia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro entraria na sua casa pela porta, pela janela ou pelo ralo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro pagaria o aluguel em dia?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "O que esse monstro faria numa festa junina?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro tem medo de quê?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro deixaria você copiar a lição de casa?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro aguentaria uma segunda-feira no escritório?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Do que os vizinhos desse monstro mais reclamam?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Quem da sala seria a primeira vítima desse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Quem da sala acorda mais assustador do que esse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Que música esse monstro cantaria no karaokê?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Um abraço apertado resolveria os problemas desse monstro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Você apresentaria esse monstro para a sua mãe?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro ronca?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "monsters",
+      "text": "Esse monstro faria sucesso num aplicativo de namoro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Com que idade você brincou disso pela última vez?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Dá para se divertir com esse brinquedo sem mais ninguém?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Pisar nesse brinquedo no escuro doeria muito?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Qual é o jeito mais rápido de quebrar esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Esse brinquedo deixaria os pais malucos?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Um adulto brincaria disso em público sem vergonha?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Quem da sala seria imbatível nesse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Quem da sala não emprestaria esse brinquedo de jeito nenhum?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Seus avós brincavam disso quando eram crianças?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Esse brinquedo é mais de quintal ou de quarto?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Quanto tempo leva para enjoar desse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Se esse brinquedo ganhasse vida à noite, o que ele faria?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Em quanto tempo um cachorro destruiria esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Precisa treinar para brincar bem disso?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Deixariam você entrar no avião com esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Se isso virasse esporte olímpico, o Brasil ganharia medalha?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Dá para fazer uma versão caseira desse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Qual é a chance de esse brinquedo sumir embaixo do sofá?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Esse brinquedo já causou briga entre irmãos?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Esse brinquedo venceria o celular na disputa pela atenção de uma criança?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Quem da sala choraria se perdesse esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Esse brinquedo salvaria um adulto numa reunião chata?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Um arqueólogo do futuro entenderia para que serve esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Esse brinquedo sobreviveria a uma tarde com três crianças agitadas?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Alguém impressionaria a pessoa amada com esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Se esse brinquedo fosse proibido na escola, qual seria o motivo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Quem da sala daria um jeito de trapacear com esse brinquedo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "O que sua mãe gritaria ao ver esse brinquedo largado no meio da sala?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Você ainda aceitaria esse brinquedo de presente hoje?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "toys",
+      "text": "Quem da sala esconderia esse brinquedo para não ter que dividir?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Que cara você faria ao abrir esse presente na frente de todo mundo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quem da sala teria coragem de dar esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quem da sala fingiria melhor que gostou desse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Dá para passar esse presente adiante sem ninguém perceber?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente é pior no Natal ou no Dia dos Namorados?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente acabaria com um namoro?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quanto você acha que custou esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Dá para aproveitar esse presente pelo menos uma vez?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quanto tempo esse presente duraria na sua casa antes de ir para o lixo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Que desculpa você daria para devolver esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente é uma ofensa ou só preguiça?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Para quem esse presente seria perfeito?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Você preferiria ganhar esse presente ou não ganhar nada?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Um embrulho bonito salvaria esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Você daria esse presente para o seu chefe?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quem recebe esse presente acha que é uma indireta?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente viraria assunto no amigo secreto da firma?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Uma criança choraria ao ganhar esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Alguém da sua família já deu um presente parecido com esse?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "O que você colocaria junto para melhorar esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Você guardaria esse presente por consideração a quem deu?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente renderia um processo na justiça?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quem da sala merecia ganhar esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Que bilhete você escreveria para acompanhar esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente é pior vindo da sogra ou do melhor amigo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Dá para fingir que esse presente é uma obra de arte?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Você trocaria esse presente por um Pix de dez reais?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Esse presente ficaria pior se viesse com o seu nome gravado?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Quantas estrelas esse presente receberia numa avaliação da internet?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Dá para pedir desculpas a alguém com esse presente?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Dá para usar esse presente com a luz apagada?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "Você daria esse presente para o seu pior inimigo?"
+    },
+    {
+      "kind": "words",
+      "themeSlug": "bad-gifts",
+      "text": "O que se passa na cabeça de quem escolhe esse presente?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa costuma chegar atrasada?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa sobreviveria numa ilha deserta?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa costuma exagerar nas histórias?"
     },
     {
       "kind": "players",
@@ -643,32 +2228,12 @@
     {
       "kind": "players",
       "themeSlug": "players",
-      "text": "Essa pessoa é a primeira a dizer que está cansada e a última a ir embora?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
       "text": "Essa pessoa fica irritada quando está com fome?"
     },
     {
       "kind": "players",
       "themeSlug": "players",
-      "text": "Essa pessoa cozinha melhor do que diz?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
-      "text": "Essa pessoa já esqueceu o aniversário de alguém do grupo?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
       "text": "Essa pessoa é mais de cantar no karaokê ou de só assistir?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
-      "text": "Essa pessoa levaria um guarda-chuva que nunca usa, por precaução?"
     },
     {
       "kind": "players",
@@ -679,11 +2244,6 @@
       "kind": "players",
       "themeSlug": "players",
       "text": "Essa pessoa conseguiria ficar um dia inteiro sem o celular?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
-      "text": "Essa pessoa já dormiu numa festa e acordou sem lembrar como chegou em casa?"
     },
     {
       "kind": "players",
@@ -708,22 +2268,7 @@
     {
       "kind": "players",
       "themeSlug": "players",
-      "text": "Essa pessoa teria coragem de cantar parabéns para um desconhecido no metrô?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
-      "text": "Essa pessoa demora mais para escolher um filme ou para escolher o pedido?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
       "text": "Essa pessoa é quem reúne o grupo quando todo mundo some?"
-    },
-    {
-      "kind": "players",
-      "themeSlug": "players",
-      "text": "Essa pessoa já passou vergonha por alguma coisa que disse em público?"
     },
     {
       "kind": "players",
@@ -733,57 +2278,112 @@
     {
       "kind": "players",
       "themeSlug": "players",
-      "text": "Essa pessoa tem alguma mania engraçada na hora de se despedir?"
+      "text": "Essa pessoa já teve que dar explicações para a polícia? Por quê?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Isso é mais de ir ao trabalho ou de ir a uma festa?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Se a vida dessa pessoa fosse um filme, qual seria?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Dá para usar isso num casamento sem ser mal-visto?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Em que festa essa pessoa deve ter passado da conta pela última vez?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Quem da sala compraria isso sem provar?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa esconderia uma tatuagem da gente?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Isso tem cara de coisa que você nunca vai devolver à loja?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que lugar essa pessoa escolheria para um encontro?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Quem da sala mais usaria isso numa festa à fantasia?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa dirige tão bem quanto acha que dirige?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Isso aguentaria uma chuva forte sem reclamar?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que passatempo essa pessoa nunca teria?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Isso é mais de inverno, de verão ou de meia-estação?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que cor de roupa tem mais a cara dessa pessoa?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Quem da sala esquece isso no lugar onde tirou?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que música essa pessoa ouve escondido?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Isso ficaria bem numa entrevista de emprego?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que crime bobo essa pessoa cometeria?"
     },
     {
-      "kind": "words",
-      "themeSlug": "clothing",
-      "text": "Isso é mais de passeio no shopping ou de caminhada na praia?"
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que superpoder inútil combina com essa pessoa?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Se essa pessoa fosse um eletrodoméstico, qual seria?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa conversa com bicho como se fosse gente?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa tem crise de riso na hora errada?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Por que motivo essa pessoa ficaria famosa na internet?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Que frase essa pessoa repete o tempo todo?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa ganharia uma discussão contra uma criança de cinco anos?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "O que essa pessoa compraria primeiro se ganhasse na loteria?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa pede só uma batatinha e come metade do prato dos outros?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa paquera bem ou passa vergonha?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa é a primeira a dizer que está cansada e a última a ir embora?"
+    },
+    {
+      "kind": "players",
+      "themeSlug": "players",
+      "text": "Essa pessoa daria um bom personagem de novela das nove?"
     }
   ]
 }

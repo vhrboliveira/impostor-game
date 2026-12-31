@@ -16,10 +16,10 @@
         "Coxinha",
         "Sorvete",
         "Tapioca",
-        "Frango",
+        "Frango assado",
         "Churrasco",
         "Macarrão",
-        "Peixe",
+        "Peixe frito",
         "Pastel",
         "Açaí",
         "Esfiha",
@@ -30,7 +30,8 @@
         "Pamonha",
         "Torta de frango",
         "Hot dog",
-        "Bolo de Brigadeiro"
+        "Burrito",
+        "Bife à parmegiana"
       ]
     },
     {
@@ -62,7 +63,11 @@
         "Leão",
         "Águia",
         "Urubu",
-        "Esquilo"
+        "Esquilo",
+        "Guaxinim",
+        "Coelho",
+        "Avestruz",
+        "Mosquito"
       ]
     },
     {
@@ -95,7 +100,10 @@
         "Piscina",
         "Sauna",
         "Circo",
-        "Motel"
+        "Motel",
+        "Avião",
+        "Parque",
+        "Boteco"
       ]
     },
     {
@@ -116,7 +124,6 @@
         "Engenheiro",
         "Jornalista",
         "Garçom",
-        "Empresário",
         "Astronauta",
         "Policial",
         "Pedreiro",
@@ -126,10 +133,10 @@
         "Eletricista",
         "Cozinheiro",
         "Carteiro",
-        "Educador Fisico",
+        "Educador físico",
         "Programador",
         "Juiz",
-        "Psicologia"
+        "Psicólogo"
       ]
     },
     {
@@ -196,7 +203,9 @@
         "Abajur",
         "Guarda-chuva",
         "Cafeteira",
-        "Toalha"
+        "Toalha",
+        "Vela",
+        "Papel higiênico"
       ]
     },
     {
@@ -224,10 +233,13 @@
         "Ginástica olímpica",
         "Karatê",
         "Escalada",
-        "Beach Vôlei",
         "Futebol de areia",
         "Vôlei de praia",
-        "Futevôlei"
+        "Futevôlei",
+        "Futsal",
+        "Tênis de mesa",
+        "Capoeira",
+        "Fórmula 1"
       ]
     },
     {
@@ -254,8 +266,6 @@
         "Reggae",
         "Tango",
         "Ópera",
-        "Rádio",
-        "Fone de ouvido",
         "Sanfona",
         "Pandeiro",
         "Gaita"
@@ -269,7 +279,6 @@
         "Café",
         "Caipirinha",
         "Suco de laranja",
-        "Refrigerante",
         "Cerveja",
         "Vinho",
         "Água de coco",
@@ -280,8 +289,6 @@
         "Vitamina de banana",
         "Chocolate quente",
         "Whisky",
-        "Sake",
-        "Mate",
         "Tequila",
         "Espumante",
         "Limonada",
@@ -289,9 +296,7 @@
         "Água com gás",
         "Cappuccino",
         "Chimarrão",
-        "Quentão",
-        "Iogurte",
-        "Tereré"
+        "Quentão"
       ]
     },
     {
@@ -312,9 +317,7 @@
         "Sunga",
         "Pijama",
         "Regata",
-        "Sobretudo",
         "Macacão",
-        "Shorts de academia",
         "Gravata",
         "Boné",
         "Chapéu",
@@ -326,16 +329,106 @@
         "Bota",
         "Calcinha",
         "Sandália",
-        "Tênis de corrida",
-        "Coturnos",
         "Crocs",
         "Luvas",
         "Cachecol",
-        "Lenço",
         "Óculos escuros",
         "Sutiã",
-        "Kimono",
-        "Tiara"
+        "Tiara",
+        "Legging"
+      ]
+    },
+    {
+      "slug": "monsters",
+      "name": "Monstros",
+      "kind": "words",
+      "words": [
+        "Vampiro",
+        "Lobisomem",
+        "Zumbi",
+        "Múmia",
+        "Bruxa",
+        "Fantasma",
+        "Frankenstein",
+        "Saci",
+        "Mula sem cabeça",
+        "Curupira",
+        "Boitatá",
+        "Cuca",
+        "Bicho-papão",
+        "Dragão",
+        "Sereia",
+        "Medusa",
+        "Pé-grande",
+        "Monstro do Lago Ness",
+        "Chupa-cabra",
+        "Ogro",
+        "King Kong",
+        "Godzilla",
+        "Esqueleto"
+      ]
+    },
+    {
+      "slug": "toys",
+      "name": "Brinquedos",
+      "kind": "words",
+      "words": [
+        "Pião",
+        "Lego",
+        "Boneca",
+        "Pipa",
+        "Bola de gude",
+        "Carrinho de controle remoto",
+        "Ioiô",
+        "Quebra-cabeça",
+        "Urso de pelúcia",
+        "Bambolê",
+        "Pula-pula",
+        "Massinha",
+        "Cubo mágico",
+        "Patinete",
+        "Videogame",
+        "Peteca",
+        "Corda de pular",
+        "Dominó",
+        "Fantoche",
+        "Slime",
+        "Arminha de água",
+        "Estilingue",
+        "Bolha de sabão",
+        "Dinossauro de brinquedo",
+        "Walkie-talkie"
+      ]
+    },
+    {
+      "slug": "bad-gifts",
+      "name": "Presentes horríveis",
+      "kind": "words",
+      "words": [
+        "Meia furada",
+        "Panetone vencido",
+        "Pano de prato",
+        "Calendário do ano passado",
+        "Escova de dentes usada",
+        "Cueca de segunda mão",
+        "Balança de banheiro",
+        "Desodorante",
+        "Creme antirrugas",
+        "Boleto para pagar",
+        "Livro de dieta",
+        "Sabonete de hotel",
+        "Vale-abraço",
+        "Porta-retrato com foto do ex",
+        "Caneta sem tinta",
+        "Guarda-chuva quebrado",
+        "Perfume falsificado",
+        "Pote sem tampa",
+        "Planta morta",
+        "Bombom mordido",
+        "Aparador de pelos do nariz",
+        "Tijolo",
+        "Sapato do número errado",
+        "Quebra-cabeça faltando peças"
       ]
     },
     {

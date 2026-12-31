@@ -970,6 +970,9 @@ func TestEmptySince_RoomDeletedUnderTheActor(t *testing.T) {
 func TestConnect_StaleActorOfAReusedCode(t *testing.T) {
 	h := newHarness(t)
 	_, ana := h.connect("t-ana")
+	h.m.mu.Lock()
+	stale := h.m.actors["K7M2P"]
+	h.m.mu.Unlock()
 
 	h.store.mu.Lock()
 	duda := PlayerState{ID: "duda", Name: "Duda", IsHost: true, JoinedAt: h0()}
@@ -984,6 +987,11 @@ func TestConnect_StaleActorOfAReusedCode(t *testing.T) {
 	require.Len(t, players, 1)
 	assert.Equal(t, "duda", players[0].ID)
 
+	select {
+	case <-stale.done:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the stale actor did not stop")
+	}
 	ana.mu.Lock()
 	defer ana.mu.Unlock()
 	assert.True(t, ana.closed)

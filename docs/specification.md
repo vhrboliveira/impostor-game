@@ -101,10 +101,11 @@ Este documento descreve as regras do jogo como implementadas. Os detalhes técni
 - A escolha é feita **no início de cada rodada**, sem lista prévia. O mesmo tema pode ser escolhido várias vezes.
 - Existe a opção **"Sorteio"**, que escolhe um tema ao acaso.
 - A mesma **palavra** não se repete dentro da sala, mesmo que o tema se repita. Um tema de palavras só é oferecido para uma rodada enquanto tiver pelo menos **4 palavras ainda não usadas** na sala (o palpite do impostor sai delas).
-- Cada tema tem o seu **banco de palavras** e perguntas que servem para qualquer palavra do tema: as próprias do tema e as genéricas do seu tipo. Assim o impostor consegue blefar e quem sabe a palavra consegue responder.
-- Cada tema precisa de pelo menos 20 perguntas disponíveis, porque uma rodada tem um turno por jogador (até 20) e as perguntas não se repetem na rodada. Palavras e perguntas têm até 255 caracteres.
+- Cada tema tem o seu **banco de palavras** e **perguntas próprias**, que fazem sentido para qualquer palavra do tema. Assim o impostor consegue blefar e quem sabe a palavra consegue responder. A mesma pergunta não aparece em dois temas. Uma pergunta genérica (sem tema) só deve existir se fizer sentido para todos os temas do seu tipo; hoje não há nenhuma.
+- O tom das perguntas é bem-humorado. Duplo sentido leve é permitido, nada explícito.
+- Cada tema precisa de pelo menos 20 perguntas disponíveis, porque uma rodada tem um turno por jogador (até 20) e as perguntas não se repetem na rodada. Entre as rodadas da sala, o sorteio dá preferência às perguntas **menos usadas**: uma pergunta só volta quando não há outras menos usadas suficientes para a rodada. Palavras e perguntas têm até 255 caracteres.
 - Um tema que não consegue alimentar a rodada (menos de 4 palavras não usadas, ou menos perguntas que jogadores) é recusado; o "Sorteio" tenta o próximo.
-- Catálogo atual: 10 temas de palavras (Comidas, Animais, Lugares, Profissões, Roupas e calçados, Filmes e séries, Objetos da casa, Esportes, Música, Bebidas), com cerca de 25 palavras cada, e o tema "Pessoas da sala". Conteúdo próprio, não copiado de outros jogos.
+- Catálogo atual: 13 temas de palavras (Comidas, Animais, Lugares, Profissões, Roupas e calçados, Filmes e séries, Objetos da casa, Esportes, Música, Bebidas, Monstros, Brinquedos, Presentes horríveis), com pelo menos 21 palavras e 30 perguntas cada, e o tema "Pessoas da sala". Conteúdo próprio, não copiado de outros jogos.
 
 ### Tema "Pessoas da sala"
 - Os próprios jogadores da sala são o tema.

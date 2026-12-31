@@ -20,8 +20,8 @@ const (
 	// ErrCodeNotParticipant: the player is not in the current round (they were offline when it
 	// started).
 	ErrCodeNotParticipant = "not_participant"
-	// ErrCodeThemeUnavailable: the theme has no unused word or not enough questions for the
-	// players in the round.
+	// ErrCodeThemeUnavailable: the theme has too few unused words or not enough questions for
+	// the players in the round.
 	ErrCodeThemeUnavailable = "theme_unavailable"
 	// ErrCodeInvalidVote: a vote for oneself or for someone outside the round.
 	ErrCodeInvalidVote = "invalid_vote"

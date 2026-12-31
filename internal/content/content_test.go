@@ -133,6 +133,21 @@ func TestValidate_ReportsProblems(t *testing.T) {
 			mutate: func(c *Catalog) { c.Questions = append(c.Questions, c.Questions[0]) },
 			want:   "duplicated question",
 		},
+		{
+			name: "question repeated in another theme",
+			mutate: func(c *Catalog) {
+				c.Themes = append(c.Themes, Theme{Slug: "drinks", Name: "Bebidas", Kind: game.ThemeKindWords, Words: []string{"Café"}})
+				c.Questions = append(c.Questions, Question{Kind: game.ThemeKindWords, ThemeSlug: "drinks", Text: "isso é doce ou salgado?"})
+			},
+			want: "duplicated question",
+		},
+		{
+			name: "theme question that repeats a generic one",
+			mutate: func(c *Catalog) {
+				c.Questions = append(c.Questions, Question{Kind: game.ThemeKindWords, ThemeSlug: "foods", Text: c.Questions[0].Text})
+			},
+			want: "duplicated question",
+		},
 	}
 
 	for _, tt := range tests {

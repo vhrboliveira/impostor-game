@@ -318,6 +318,36 @@ func TestRooms_RoundCandidates(t *testing.T) {
 	assert.NotEqual(t, words.Words[0].ID, after.Words[0].ID)
 }
 
+func TestRooms_RoundCandidates_CountQuestionUsesInTheRoom(t *testing.T) {
+	ctx := context.Background()
+	f := newRoundFixture(t)
+	other, err := f.rooms.CreateRoom(ctx, createParams("FGHJK"))
+	require.NoError(t, err)
+	timesUsed := func(roomID string) []int {
+		candidates, err := f.rooms.LoadRoundCandidates(ctx, roomID, f.foods)
+		require.NoError(t, err)
+		uses := make([]int, len(candidates.Questions))
+		for i, q := range candidates.Questions {
+			uses[i] = q.TimesUsed
+		}
+		return uses
+	}
+	candidates, err := f.rooms.LoadRoundCandidates(ctx, f.roomID, f.foods)
+	require.NoError(t, err)
+	assert.Equal(t, []int{0, 0, 0, 0}, timesUsed(f.roomID))
+
+	f.begin(t, candidates.Words[0].ID, candidates.Questions)
+	assert.Equal(t, []int{1, 1, 1, 0}, timesUsed(f.roomID))
+
+	secondRound := &storage.Round{MatchID: f.matchID, Number: 2}
+	insert(t, f.db, secondRound)
+	f.roundID = secondRound.ID
+	f.begin(t, candidates.Words[1].ID, candidates.Questions[1:])
+	assert.Equal(t, []int{1, 2, 2, 1}, timesUsed(f.roomID))
+
+	assert.Equal(t, []int{0, 0, 0, 0}, timesUsed(other.RoomID), "another room's rounds do not count")
+}
+
 func TestRooms_RoundFlow(t *testing.T) {
 	ctx := context.Background()
 	f := newRoundFixture(t)

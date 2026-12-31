@@ -30,7 +30,8 @@ type actor struct {
 	idle      timer
 	expiry    timer
 	hostGrace timer
-	// phaseTimer is the deadline of the round: the turn in progress or the end of the discussion.
+	// phaseTimer is the deadline of the round: the turn in progress, or the end of the discussion,
+	// the voting or the guess.
 	phaseTimer timer
 	// hostGraceOver is set when the host has been offline for the whole grace period.
 	hostGraceOver bool

@@ -10,7 +10,7 @@ Contributor rules (for people and AI agents): [AGENTS.md](AGENTS.md). Game rules
 
 | Tool | Version | Used for |
 |---|---|---|
-| Go | 1.27.4 (`go.mod`); the Docker image builds with 1.27.4 | build and run |
+| Go | 1.27.5 (`go.mod`); the Docker image builds with 1.27.5 | build and run |
 | Docker with Compose v2 | recent | local PostgreSQL |
 | make | any | task runner |
 | git | any | version control |
@@ -77,7 +77,8 @@ make migrate-status
 make seed
 ```
 
-It is idempotent: run it again after changing `internal/content/data`.
+It is idempotent: run it again after changing `internal/content/data`. It only adds: to drop words
+or questions removed from the files, recreate the database (`make db-reset`) and repeat steps 6 and 7.
 
 ### 8. Run the API
 

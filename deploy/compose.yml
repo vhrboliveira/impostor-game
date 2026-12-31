@@ -34,7 +34,7 @@ x-server: &server
 services:
   web:
     build:
-      context: ${WEB_DIR:-../../web}
+      context: ${WEB_DIR:-../../impostor-game-web}
     image: impostor-web:local
     restart: unless-stopped
     logging: *logging
